@@ -2444,3 +2444,61 @@ textarea.form-input::-webkit-resizer { display: none; }
   color: var(--orange-yellow-crayola);
   background: var(--onyx);
 }
+
+/* resume: compact experience + certification badges */
+
+.timeline-company {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  margin-bottom: 2px;
+}
+
+.cert-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--eerie-black-1);
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.cert-item img {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.cert-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--orange-yellow-crayola);
+  font-size: 30px;
+}
+
+.cert-title {
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+
+.cert-level {
+  color: var(--vegas-gold);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+}
+
+@media (min-width: 580px) {
+  .cert-list { grid-template-columns: 1fr 1fr; }
+}
