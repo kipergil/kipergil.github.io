@@ -2502,3 +2502,78 @@ textarea.form-input::-webkit-resizer { display: none; }
 @media (min-width: 580px) {
   .cert-list { grid-template-columns: 1fr 1fr; }
 }
+
+/* sidebar: icon-only contact shortcuts */
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 4px;
+}
+
+.social-item .social-link {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  color: var(--orange-yellow-crayola);
+  background: var(--border-gradient-onyx);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  position: relative;
+  z-index: 1;
+  transition: var(--transition-1);
+}
+
+.social-item .social-link::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--eerie-black-1);
+  border-radius: inherit;
+  z-index: -1;
+  transition: var(--transition-1);
+}
+
+.social-item .social-link:hover,
+.social-item .social-link:focus-visible {
+  color: var(--smoky-black);
+  transform: translateY(-2px);
+}
+
+.social-item .social-link:hover::before,
+.social-item .social-link:focus-visible::before { background: var(--orange-yellow-crayola); }
+
+/* sidebar collapses to header height; open state only needs room for the icons */
+.sidebar.active { max-height: 260px; }
+
+@media (min-width: 580px) {
+  .social-item .social-link { width: 48px; height: 48px; font-size: 24px; }
+  .sidebar.active { max-height: 340px; }
+}
+
+@media (min-width: 1250px) {
+  .social-list { justify-content: center; gap: 12px; }
+  .social-item .social-link { width: 46px; height: 46px; font-size: 22px; }
+  .sidebar.active { max-height: max-content; }
+  .sidebar .separator:last-of-type { opacity: 1; margin: 30px 0 22px; }
+}
+
+@media (max-width: 579px) {
+  .social-list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 44px));
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .social-item .social-link { width: 100%; height: auto; aspect-ratio: 1; font-size: 20px; }
+}
+
+@media (min-width: 1250px) {
+  .social-list { gap: 10px; padding-inline: 4px; }
+  .social-item .social-link { width: 42px; height: 42px; font-size: 20px; }
+}
