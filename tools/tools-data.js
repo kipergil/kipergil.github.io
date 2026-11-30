@@ -53,7 +53,7 @@ window.TOOLS = [
   {
     "line": "tabletennis",
     "name": "RallySheet",
-    "url": "https://table-tennis-scorecard-reader-lyart.vercel.app",
+    "url": "https://table-tennis-scorecard-reader.vercel.app",
     "img": "img/rallysheet.jpg",
     "desc": "Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card."
   },
