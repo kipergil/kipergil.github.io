@@ -66,7 +66,7 @@ window.TOOLS = [
   },
   {
     "line": "tabletennis",
-    "name": "TT Umpire Scoreboard",
+    "name": "TT Scoreboard",
     "url": "https://table-tennis-scoreboard-zeta.vercel.app",
     "img": "img/tt-scoreboard.jpg",
     "desc": "An offline digital scoreboard for umpires — scores, service order, timers, cards and full match history."
