@@ -1,6 +1,6 @@
 # Feedback widget
 
-One script for all your apps. It adds a small **Feedback** button, sends messages to a collection in your Directus,
+One script for all your apps. It adds a small round **Feedback** icon, sends messages to a collection in your Directus,
 and records which site and page each message came from. No dependencies, no cookies, English and Turkish built in.
 
 ```html
@@ -64,7 +64,10 @@ All are optional attributes on the script tag, except `data-endpoint`.
 | `data-lang` | `en` or `tr` | the page's language, then the browser's |
 | `data-position` | `right` or `left` | `right` |
 | `data-color` | Accent colour, e.g. `#C8102E` | follows light and dark mode |
-| `data-label`, `data-title`, `data-intro` | Replace the button, heading and intro text | built-in text |
+| `data-offset` | Distance of the icon from the bottom edge, in pixels. The default clears a typical bottom menu. | 88 on phones and tablets, 20 on desktop |
+| `data-variant` | `pill` shows the word "Feedback" next to the icon | small round icon |
+| `data-label` | Tooltip and screen-reader name of the icon | Feedback / Geri bildirim |
+| `data-title`, `data-intro` | Replace the heading and the line under it | built-in text |
 | `data-trigger` | `none` hides the floating button | button shown |
 | `data-collection` | Directus collection name | `feedback` |
 
@@ -104,13 +107,14 @@ python3 -m http.server 8099      # from this folder
 # then open: http://localhost:8099/demo.html?endpoint=https://YOUR-DIRECTUS-URL
 ```
 
-Add `CORS_ORIGIN` for `http://localhost:8099` while testing. The demo accepts `&lang=tr`, `&color=%23C8102E`, `&position=left` and `&trigger=none`.
+Add `CORS_ORIGIN` for `http://localhost:8099` while testing. The demo accepts `&lang=tr`, `&color=%23C8102E`, `&position=left`, `&trigger=none`, `&offset=120` and `&variant=pill`.
+Add `&nav=1` to pretend the site has a bottom menu.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `feedback.js` | The widget (about 15 KB, no build step) |
+| `feedback.js` | The widget (about 15 KB, no build step). Apps load it from this address, so an update reaches them all within minutes with no app changes. |
 | `directus-setup.mjs` | Creates the collection and permissions in Directus |
 | `demo.html` | Test page |
 
