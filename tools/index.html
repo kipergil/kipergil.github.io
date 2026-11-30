@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kipergil Tools</title>
+  <meta name="description"
+    content="Free, ad-free tools by Mustafa Kipergil for table tennis players, the UK Turkish community and everyday life, plus shared Google Maps lists.">
+  <meta property="og:title" content="Kipergil Tools">
+  <meta property="og:description"
+    content="Free, ad-free tools for table tennis, the UK Turkish community and everyday life.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121827" media="(prefers-color-scheme: dark)">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff' stroke='%2317213A' stroke-width='10'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <a class="skip" href="#lines">Skip to the tools</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Kipergil Tools home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="10" />
+      </svg>
+      <span>Kipergil Tools</span>
+    </a>
+    <nav class="top-links" aria-label="Elsewhere">
+      <a href="https://kipergil.github.io/">About me</a>
+      <a href="https://github.com/kipergil" target="_blank" rel="noopener">GitHub</a>
+      <a class="top-kofi" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">Buy me a coffee</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Every tool I've built, on one map.</h1>
+        <p class="hero-sub">
+          Small, free web apps for table tennis players, the UK Turkish community and everyday life, plus the
+          Google Maps lists I curate. No ads, no sign-ups. Pick a line to explore.
+        </p>
+      </div>
+
+      <figure class="map" aria-label="Line map of all tools">
+        <svg id="map-svg" role="img" aria-labelledby="map-title" preserveAspectRatio="xMinYMid meet">
+          <title id="map-title">Five coloured lines, one per group of tools, each stop is a tool</title>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="controls" aria-label="Filter tools">
+      <div class="line-filters" role="group" aria-label="Lines" id="line-filters"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <span class="visually-hidden">Search tools</span>
+        <input id="search" type="search" placeholder="Search tools" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </section>
+
+    <div id="lines" class="lines" aria-live="polite"></div>
+
+    <p id="empty" class="empty" hidden>
+      No tool matches that search. Try a shorter word, or <button type="button" id="clear">clear the
+        filters</button>.
+    </p>
+
+    <section class="support" aria-labelledby="support-title">
+      <div class="support-route" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="support-body">
+        <h2 id="support-title">Help keep the lines running</h2>
+        <p>
+          Everything here is free and built in my evenings and weekends. If a tool saved you time or helped your
+          club, a coffee covers hosting and pays for the next one.
+        </p>
+      </div>
+      <a class="support-btn" href="https://ko-fi.com/kipergil" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.6 1.1 4.4 2.7h2.4C14 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z" />
+        </svg>
+        Support on Ko-fi
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>Built by <a href="https://kipergil.github.io/">Mustafa Kipergil</a> in Hertfordshire, UK.</p>
+    <p><a href="https://github.com/kipergil" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="tools-data.js?v=1"></script>
+  <script src="app.js?v=2"></script>
+</body>
+
+</html>

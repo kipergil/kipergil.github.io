@@ -1,0 +1,250 @@
+'use strict';
+
+/* Lines (groups) in display order. Change names, blurbs or colours here. */
+const LINES = [
+  { id: 'everyday', name: 'Everyday', blurb: 'Handy apps for travel, shopping and day-to-day life.' },
+  { id: 'turkish', name: 'Turkish community', blurb: 'For Turkish people living in the UK.' },
+  { id: 'social', name: 'Social', blurb: 'Share, rate and recommend with friends and community.' },
+  { id: 'tabletennis', name: 'Table tennis', blurb: 'For my league, my club mates and the wider table-tennis world.' },
+  { id: 'maps', name: 'Community maps', blurb: 'Shared Google Maps lists I curate with the community.' },
+];
+
+const tools = (window.TOOLS || []).map((t, i) => ({ ...t, id: 't' + i }));
+const state = { line: 'all', query: '' };
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const el = (tag, attrs = {}, children = []) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  for (const c of [].concat(children)) if (c) node.append(c);
+  return node;
+};
+const svgEl = (tag, attrs = {}) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+};
+const prettyUrl = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const countLabel = (n) => n + (n === 1 ? ' stop' : ' stops');
+
+
+/* ---------- line map (hero) ---------- */
+
+function drawMap() {
+  const svg = $('#map-svg');
+  const box = svg.parentElement.getBoundingClientRect();
+  const W = Math.max(320, Math.round(box.width));
+  const narrow = W < 640;
+  const gap = narrow ? 40 : 46, top = narrow ? 30 : 34;
+  const H = top * 2 + gap * (LINES.length - 1);
+  const hub = { x: narrow ? 14 : 26, y: H / 2 };
+  const runStart = narrow ? 92 : 190;
+  const maxStops = Math.max(...LINES.map((l) => tools.filter((t) => t.line === l.id).length));
+  const step = Math.min(narrow ? 999 : 96, (W - runStart - 24) / Math.max(1, maxStops - 1));
+
+  svg.textContent = '';
+  const title = svgEl('title', { id: 'map-title' });
+  title.textContent = 'Five coloured lines, one per group of tools; each stop is a tool';
+  svg.append(title);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+
+  LINES.forEach((line, i) => {
+    const y = top + i * gap;
+    const stops = tools.filter((t) => t.line === line.id);
+    const bendX = hub.x + (narrow ? 26 : 40);
+    const runX = runStart - (narrow ? 22 : 40);
+    const lastX = runStart + step * (stops.length - 1);
+    const g = svgEl('g', { class: 'map-line', 'data-line': line.id, style: `--c: var(--line-${line.id})` });
+
+    const d = `M ${hub.x} ${hub.y} L ${bendX} ${hub.y} L ${runX} ${y} L ${lastX} ${y}`;
+    g.append(svgEl('path', { d, class: 'track', pathLength: 1 }));
+
+    const label = svgEl('text', { x: runStart - (narrow ? 8 : 12), y: y - (narrow ? 10 : 13), class: 'map-label' });
+    label.textContent = line.name;
+    g.append(label);
+
+    stops.forEach((t, j) => {
+      const x = runStart + j * step;
+      const terminus = j === stops.length - 1;
+      const a = svgEl('a', { href: '#' + t.id, class: 'stop' + (terminus ? ' is-terminus' : ''), 'aria-label': t.name });
+      const c = svgEl('circle', { cx: x, cy: y, r: terminus ? 9 : (narrow ? 6 : 7.5) });
+      const tt = svgEl('title'); tt.textContent = t.name;
+      c.append(tt);
+      a.append(c);
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        setLine('all', false);
+        focusTool(t.id);
+      });
+      g.append(a);
+    });
+
+    g.addEventListener('pointerenter', () => svg.classList.add('is-hovering'));
+    g.addEventListener('pointerleave', () => svg.classList.remove('is-hovering'));
+    if (state.line === line.id) g.classList.add('is-active');
+    svg.append(g);
+  });
+
+  const hubG = svgEl('g', { class: 'map-hub' });
+  hubG.append(svgEl('circle', { cx: hub.x, cy: hub.y, r: narrow ? 11 : 15 }));
+  svg.append(hubG);
+}
+
+let mapW = 0;
+window.addEventListener('resize', () => {
+  const w = Math.round($('#map-svg').parentElement.getBoundingClientRect().width);
+  if (Math.abs(w - mapW) > 4) { mapW = w; drawMap(); }
+});
+
+
+/* ---------- filters ---------- */
+
+function buildFilters() {
+  const wrap = $('#line-filters');
+  const make = (id, name, count) => {
+    const b = el('button', {
+      type: 'button', class: 'chip', 'data-line': id, 'aria-pressed': String(state.line === id),
+      style: id === 'all' ? '' : `--c: var(--line-${id})`,
+    }, [el('span', { class: 'chip-dot', 'aria-hidden': 'true' }), el('span', { text: name }), el('span', { class: 'chip-count', text: String(count) })]);
+    b.addEventListener('click', () => setLine(id));
+    return b;
+  };
+  wrap.append(make('all', 'All lines', tools.length));
+  LINES.forEach((l) => wrap.append(make(l.id, l.name, tools.filter((t) => t.line === l.id).length)));
+}
+
+function setLine(id, scroll = true) {
+  state.line = id;
+  document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.line === id)));
+  const svg = $('#map-svg');
+  svg.classList.toggle('has-active', id !== 'all');
+  svg.querySelectorAll('.map-line').forEach((g) => g.classList.toggle('is-active', g.dataset.line === id));
+  render();
+  if (scroll && id !== 'all') $('#lines').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+
+/* ---------- tool list ---------- */
+
+function matches(t) {
+  if (state.line !== 'all' && t.line !== state.line) return false;
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  return (t.name + ' ' + t.desc + ' ' + t.url).toLowerCase().includes(q);
+}
+
+function toolRow(t) {
+  const open = el('a', { class: 'btn btn-open', href: t.url, target: '_blank', rel: 'noopener' }, ['Open']);
+  const copy = el('button', { type: 'button', class: 'btn btn-copy', 'data-url': t.url, 'aria-label': 'Copy link to ' + t.name }, ['Copy link']);
+  copy.addEventListener('click', () => copyLink(t, copy));
+
+  return el('li', { class: 'tool', id: t.id }, [
+    el('span', { class: 'tool-stop', 'aria-hidden': 'true' }),
+    el('div', { class: 'tool-main' }, [
+      el('h3', { class: 'tool-name' }, [el('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.name })]),
+      el('p', { class: 'tool-desc', text: t.desc }),
+      el('p', { class: 'tool-url', text: prettyUrl(t.url) }),
+      el('div', { class: 'tool-actions' }, [open, copy]),
+    ]),
+    el('a', { class: 'tool-shot', href: t.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, [
+      el('img', { src: t.img, alt: '', loading: 'lazy', width: '640', height: '430' }),
+    ]),
+  ]);
+}
+
+function render() {
+  const wrap = $('#lines');
+  wrap.textContent = '';
+  let shown = 0;
+
+  LINES.forEach((line) => {
+    const list = tools.filter((t) => t.line === line.id && matches(t));
+    if (!list.length) return;
+    shown += list.length;
+    const section = el('section', { class: 'line', 'data-line': line.id, style: `--c: var(--line-${line.id})`, 'aria-labelledby': 'h-' + line.id }, [
+      el('header', { class: 'line-head' }, [
+        el('span', { class: 'line-terminus', 'aria-hidden': 'true' }),
+        el('div', {}, [
+          el('h2', { class: 'line-name', id: 'h-' + line.id }, [line.name, el('span', { class: 'line-count', text: countLabel(list.length) })]),
+          el('p', { class: 'line-blurb', text: line.blurb }),
+        ]),
+      ]),
+      el('ol', { class: 'line-stops' }, list.map(toolRow)),
+    ]);
+    wrap.append(section);
+  });
+
+  $('#empty').hidden = shown > 0;
+}
+
+function focusTool(id) {
+  render();
+  const row = document.getElementById(id);
+  if (!row) return;
+  row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  row.classList.remove('is-flash'); void row.offsetWidth; row.classList.add('is-flash');
+  const link = row.querySelector('.tool-name a');
+  if (link) link.focus({ preventScroll: true });
+}
+
+
+/* ---------- copy link ---------- */
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  return new Promise((resolve, reject) => {
+    const ta = el('textarea', { readonly: '' }); ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    ok ? resolve() : reject(new Error('copy failed'));
+  });
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-on'), 1800);
+}
+
+function copyLink(tool, btn) {
+  copyText(tool.url).then(() => {
+    btn.textContent = 'Copied';
+    btn.classList.add('is-done');
+    toast('Link to ' + tool.name + ' copied');
+    setTimeout(() => { btn.textContent = 'Copy link'; btn.classList.remove('is-done'); }, 1600);
+  }).catch(() => window.prompt('Copy this link:', tool.url));
+}
+
+
+/* ---------- search ---------- */
+
+function initSearch() {
+  const input = $('#search');
+  input.addEventListener('input', () => { state.query = input.value.trim(); render(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); input.focus();
+    }
+    if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; state.query = ''; render(); input.blur(); }
+  });
+  $('#clear').addEventListener('click', () => { input.value = ''; state.query = ''; setLine('all', false); input.focus(); });
+}
+
+
+/* ---------- boot ---------- */
+
+drawMap();
+mapW = Math.round($('#map-svg').parentElement.getBoundingClientRect().width);
+buildFilters();
+render();
+initSearch();
+requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
