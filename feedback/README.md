@@ -1,0 +1,118 @@
+# Feedback widget
+
+One script for all your apps. It adds a small **Feedback** button, sends messages to a collection in your Directus,
+and records which site and page each message came from. No dependencies, no cookies, English and Turkish built in.
+
+```html
+<script defer src="https://kipergil.github.io/feedback/feedback.js?v=1"
+        data-endpoint="https://YOUR-DIRECTUS-URL"
+        data-app="RallySheet"></script>
+```
+
+That is the whole integration. Only `data-app` changes between apps (and it's optional; without it the site's hostname is used).
+
+## Setup (once)
+
+### 1. Create the collection in Directus
+
+You need an admin user's static token: Data Studio → User Directory → your user → **Token** → generate and save.
+Then, from this folder, with Node 18 or newer:
+
+```bash
+DIRECTUS_URL=https://YOUR-DIRECTUS-URL DIRECTUS_TOKEN=your-admin-token node directus-setup.mjs
+```
+
+The script creates a `feedback` collection with all the fields, lets the **public** role create items in it
+(and nothing else), and adds a table view sorted newest first. It is safe to run again; it only adds what is missing.
+When it finishes, **remove the token from your user**.
+
+It worked on Directus 11 and 12 in testing. What the public may send depends on your version:
+
+| Directus | What the server enforces |
+|---|---|
+| 10 and 11 | Only the widget's fields are accepted, `app` and `message` are required, `message` is 3 to 2000 characters, `type` must be idea / problem / praise, `email` must look like an email. Anything else is rejected. |
+| 12 (without the paid custom-permissions entitlement) | Directus refuses field limits and validation rules. The script falls back to a plain "public can create" permission and tells you so. Field sizes are still capped in the database and the widget validates, but someone posting straight to the API could send odd values (including `status` and `notes`). Treat new items as untrusted. |
+
+In both cases the public **cannot read, change or delete** anything.
+
+### 2. Let your apps call Directus (CORS)
+
+In your Elestio Directus service, open its environment settings and add the lines below, then restart it:
+
+```
+CORS_ENABLED=true
+CORS_ORIGIN=https://kipergil.github.io,https://www.pingather.com,regex:^https://[a-z0-9-]+\.vercel\.app$
+```
+
+The first two are exact sites; the `regex:` entry allows every `*.vercel.app` app. Add any custom domain you use as
+another comma-separated entry. Tested: your listed sites and Vercel apps get through; other sites, and look-alikes such as
+`snapsteal.vercel.app.evil.com`, are blocked. If your Directus already sets `CORS_ORIGIN`, add to it instead of replacing it.
+
+### 3. Add the script to each app
+
+Paste the snippet at the top of this file into the app's `<head>` (or before `</body>`). In a Next.js or React app,
+add it to the root layout or `index.html`.
+
+## Options
+
+All are optional attributes on the script tag, except `data-endpoint`.
+
+| Attribute | What it does | Default |
+|---|---|---|
+| `data-endpoint` | Your Directus URL | required |
+| `data-app` | Friendly app name stored with each message | the site's hostname |
+| `data-lang` | `en` or `tr` | the page's language, then the browser's |
+| `data-position` | `right` or `left` | `right` |
+| `data-color` | Accent colour, e.g. `#C8102E` | follows light and dark mode |
+| `data-label`, `data-title`, `data-intro` | Replace the button, heading and intro text | built-in text |
+| `data-trigger` | `none` hides the floating button | button shown |
+| `data-collection` | Directus collection name | `feedback` |
+
+To open it from your own menu or link, either add `data-feedback-open` to any element, or call `AppFeedback.open()`.
+Set `data-trigger="none"` if you don't want the floating button as well.
+
+## What is saved with each message
+
+| Field | Where it comes from |
+|---|---|
+| `app`, `source_host`, `source_url`, `page_title` | collected automatically. The address has the query string and `#` part removed. |
+| `type` (idea, problem, thanks), `message`, `email` | what the visitor typed. Type and email are optional. |
+| `language`, `viewport`, `user_agent`, `widget_version` | the browser, to help you reproduce problems |
+| `date_created`, `status` | set by Directus (`status` starts as `new`) |
+
+You read messages in Data Studio under **Content → Feedback**. Filter on `app` to see one app, and change `status` as you
+work through them. `notes` is for your own comments.
+
+## Privacy
+
+- The widget sets no cookies. It remembers only how many messages this browser sent in the last hour (local storage), for rate limiting.
+- Directus's own activity log records the **IP address and browser** of every public message, and keeps a copy of each item in
+  its revisions. Only admins can see this. If you collect emails, say so in your privacy note.
+- If an app already has Umami, the widget also sends a `feedback-sent` event (just the type, never the message).
+
+## Spam
+
+- **In the widget:** a hidden trap field, an instant-submit check, and at most 5 messages per browser per hour.
+- **In Directus:** a public form can always be posted to directly. On Directus 11 the validation rules limit what gets in.
+  If junk appears, set its `status` to `spam` and filter it out. Directus's own rate limiter is global, not per-form, and on
+  Elestio it needs `IP_TRUST_PROXY` set correctly to see real visitor addresses, so I left it off.
+
+## Try it locally
+
+```bash
+python3 -m http.server 8099      # from this folder
+# then open: http://localhost:8099/demo.html?endpoint=https://YOUR-DIRECTUS-URL
+```
+
+Add `CORS_ORIGIN` for `http://localhost:8099` while testing. The demo accepts `&lang=tr`, `&color=%23C8102E`, `&position=left` and `&trigger=none`.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `feedback.js` | The widget (about 15 KB, no build step) |
+| `directus-setup.mjs` | Creates the collection and permissions in Directus |
+| `demo.html` | Test page |
+
+When you change `feedback.js`, bump the `?v=` number in the snippet so apps fetch the new version. To host it in its own
+repository later, move this folder and update the script address in the apps.

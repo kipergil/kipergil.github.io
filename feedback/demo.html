@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback widget demo</title>
+  <style>
+    body { font: 17px/1.55 system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; }
+    @media (prefers-color-scheme: dark) { body { background: #121827; color: #eef1f7; } }
+    code { background: rgba(127,127,127,.18); padding: 2px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Feedback widget demo</h1>
+  <p>This page loads <code>feedback.js</code> exactly like an app would. Open it with
+    <code>?endpoint=https://your-directus-url</code> (and optionally <code>&amp;lang=tr</code>, <code>&amp;color=%23C8102E</code>,
+    <code>&amp;position=left</code>, <code>&amp;trigger=none</code>).</p>
+  <p><button type="button" data-feedback-open>Open feedback from my own button</button></p>
+
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var s = document.createElement('script');
+      s.src = 'feedback.js';
+      s.defer = true;
+      s.dataset.endpoint = q.get('endpoint') || '';
+      s.dataset.app = q.get('app') || 'Demo app';
+      ['lang', 'color', 'position', 'trigger'].forEach(function (k) { if (q.get(k)) s.dataset[k] = q.get(k); });
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
