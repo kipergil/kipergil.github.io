@@ -10,7 +10,6 @@
 
   --line-everyday: #E2632B;
   --line-turkish: #C8102E;
-  --line-social: #6E3FC4;
   --line-tabletennis: #0E7C66;
   --line-maps: #D99A00;
 
@@ -33,7 +32,6 @@
 
     --line-everyday: #F07A45;
     --line-turkish: #EF4057;
-    --line-social: #9B74E8;
     --line-tabletennis: #2BB394;
     --line-maps: #F2B527;
     color-scheme: dark;
@@ -514,9 +512,8 @@ img { display: block; max-width: 100%; height: auto; }
 .support-route span { display: block; width: 64px; height: 8px; border-radius: 8px; }
 .support-route span:nth-child(1) { background: var(--line-everyday); }
 .support-route span:nth-child(2) { background: var(--line-turkish); }
-.support-route span:nth-child(3) { background: var(--line-social); }
-.support-route span:nth-child(4) { background: var(--line-tabletennis); }
-.support-route span:nth-child(5) { background: var(--line-maps); }
+.support-route span:nth-child(3) { background: var(--line-tabletennis); }
+.support-route span:nth-child(4) { background: var(--line-maps); }
 
 .support h2 {
   margin: 0;
@@ -587,3 +584,60 @@ img { display: block; max-width: 100%; height: auto; }
   z-index: 20;
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* ---------- curated directories (quiet list) ---------- */
+
+.extras {
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+.extras[hidden] { display: none; }
+
+.extras-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 90;
+}
+
+.extras-sub { margin: 4px 0 14px; color: var(--ink-2); font-size: 15px; }
+
+.extras-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4px 24px;
+}
+
+.extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.extra-link { display: flex; flex-direction: column; flex: 1; min-width: 0; text-decoration: none; }
+.extra-name { font-weight: 600; }
+.extra-link:hover .extra-name { text-decoration: underline; text-underline-offset: 4px; }
+.extra-desc { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+
+.extra-copy {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: none;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-s);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.extra-copy:hover { color: var(--ink); border-color: var(--ink); }
+.extra-copy.is-done { color: var(--ink); }
+
+@media (max-width: 640px) { .extras-list { grid-template-columns: 1fr; } }

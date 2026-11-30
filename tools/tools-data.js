@@ -1,4 +1,5 @@
-/* Tool list: edit this file to add, remove or reorder tools. */
+/* Tool list: edit this file to add, remove or reorder tools.
+   line: everyday | turkish | tabletennis | maps | extras (extras = the small "curated directories" list at the bottom) */
 window.TOOLS = [
   {
     "line": "everyday",
@@ -15,6 +16,13 @@ window.TOOLS = [
     "desc": "See it, snap it, steal the look: snap any outfit and SnapSteal tags every piece, with the closest match, cheaper lookalikes and pre-loved finds at UK and Turkish shops."
   },
   {
+    "line": "everyday",
+    "name": "PinGather",
+    "url": "https://www.pingather.com",
+    "img": "img/pingather.jpg",
+    "desc": "Build shared collections with your community — places on a map, links that fill themselves in, or lists imported from a paste or screenshot."
+  },
+  {
     "line": "turkish",
     "name": "Turkish Events UK",
     "url": "https://turkish-events-uk.vercel.app",
@@ -29,25 +37,11 @@ window.TOOLS = [
     "desc": "Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and pharmacies, searchable by NHS / private and location."
   },
   {
-    "line": "social",
-    "name": "PinGather",
-    "url": "https://www.pingather.com",
-    "img": "img/pingather.jpg",
-    "desc": "Build shared collections with your community — places on a map, links that fill themselves in, or lists imported from a paste or screenshot."
-  },
-  {
-    "line": "social",
-    "name": "Kebab Awards Map",
-    "url": "https://kebab-awards-map.vercel.app",
-    "img": "img/kebab-awards-map.jpg",
-    "desc": "British Kebab Awards semi-finalists plotted on an OpenStreetMap map, filterable by category."
-  },
-  {
-    "line": "social",
-    "name": "Awesome Anxiety",
-    "url": "https://awesome-anxiety.vercel.app",
-    "img": "img/awesome-anxiety.jpg",
-    "desc": "A curated directory of trusted anxiety content, researchers, self-help tools and places to find support."
+    "line": "tabletennis",
+    "name": "Table Tennis Tools",
+    "url": "https://table-tennis-tools.vercel.app",
+    "img": "img/table-tennis-tools.jpg",
+    "desc": "The home for all my table-tennis apps — open source, free forever and ad-free, from scorecards to umpiring to gear."
   },
   {
     "line": "tabletennis",
@@ -55,20 +49,6 @@ window.TOOLS = [
     "url": "https://table-tennis-camps.vercel.app",
     "img": "img/table-tennis-camps.jpg",
     "desc": "A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential."
-  },
-  {
-    "line": "tabletennis",
-    "name": "Awesome Table Tennis",
-    "url": "https://awesome-table-tennis.vercel.app",
-    "img": "img/awesome-table-tennis.jpg",
-    "desc": "A curated directory of table-tennis creators, pro players, courses, gear reviews, communities and places to play."
-  },
-  {
-    "line": "tabletennis",
-    "name": "Table Tennis Tools",
-    "url": "https://table-tennis-tools.vercel.app",
-    "img": "img/table-tennis-tools.jpg",
-    "desc": "The home for all my table-tennis apps — open source, free forever and ad-free, from scorecards to umpiring to gear."
   },
   {
     "line": "tabletennis",
@@ -86,17 +66,10 @@ window.TOOLS = [
   },
   {
     "line": "tabletennis",
-    "name": "TT Umpire Scoreboard",
+    "name": "TT Scoreboard",
     "url": "https://table-tennis-scoreboard-zeta.vercel.app",
     "img": "img/tt-scoreboard.jpg",
     "desc": "An offline digital scoreboard for umpires — scores, service order, timers, cards and full match history."
-  },
-  {
-    "line": "tabletennis",
-    "name": "Hertford & District TT League",
-    "url": "https://hrc-table-tennis.vercel.app",
-    "img": "img/hrc-table-tennis.jpg",
-    "desc": "Website for a league running since 1936 — fixtures, tables, clubs and notices, with accessible text-size and dark modes."
   },
   {
     "line": "tabletennis",
@@ -104,20 +77,6 @@ window.TOOLS = [
     "url": "https://table-tennis-bench.vercel.app",
     "img": "img/table-tennis-bench.jpg",
     "desc": "Search, filter and compare 90+ rubbers, blades, bats, tables, balls and robots side by side on a normalised 10-point scale."
-  },
-  {
-    "line": "tabletennis",
-    "name": "HRC League Calendar",
-    "url": "https://hrc-league.vercel.app",
-    "img": "img/hrc-league.jpg",
-    "desc": "Pick your team and name to get your personal fixture list for the season — save to calendar or print."
-  },
-  {
-    "line": "tabletennis",
-    "name": "Summer League Calendar",
-    "url": "https://hrc-summer-schedule.vercel.app",
-    "img": "img/hrc-summer-schedule.jpg",
-    "desc": "Match calendar for the summer league — tap your name to see exactly which fixtures are yours."
   },
   {
     "line": "tabletennis",
@@ -160,5 +119,17 @@ window.TOOLS = [
     "url": "https://maps.app.goo.gl/aryAd2bTEjGj6eKY7",
     "img": "img/map-gardens.jpg",
     "desc": "122 stately homes, castles, parks and National Trust gardens across the UK, for weekend days out."
+  },
+  {
+    "line": "extras",
+    "name": "Awesome Anxiety",
+    "url": "https://awesome-anxiety.vercel.app",
+    "desc": "A curated directory of trusted anxiety content, researchers, self-help tools and places to find support."
+  },
+  {
+    "line": "extras",
+    "name": "Awesome Table Tennis",
+    "url": "https://awesome-table-tennis.vercel.app",
+    "desc": "A curated directory of table-tennis creators, pro players, courses, gear reviews, communities and places to play."
   }
 ];

@@ -2,14 +2,15 @@
 
 /* Lines (groups) in display order. Change names, blurbs or colours here. */
 const LINES = [
-  { id: 'everyday', name: 'Everyday', blurb: 'Handy apps for travel, shopping and day-to-day life.' },
+  { id: 'everyday', name: 'Everyday', blurb: 'Handy apps for travel, shopping, planning and day-to-day life.' },
   { id: 'turkish', name: 'Turkish community', blurb: 'For Turkish people living in the UK.' },
-  { id: 'social', name: 'Social', blurb: 'Share, rate and recommend with friends and community.' },
   { id: 'tabletennis', name: 'Table tennis', blurb: 'For my league, my club mates and the wider table-tennis world.' },
   { id: 'maps', name: 'Community maps', blurb: 'Shared Google Maps lists I curate with the community.' },
 ];
 
-const tools = (window.TOOLS || []).map((t, i) => ({ ...t, id: 't' + i }));
+const all = (window.TOOLS || []).map((t, i) => ({ ...t, id: 't' + i }));
+const tools = all.filter((t) => t.line !== 'extras');
+const extras = all.filter((t) => t.line === 'extras');
 const state = { line: 'all', query: '' };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -48,7 +49,7 @@ function drawMap() {
 
   svg.textContent = '';
   const title = svgEl('title', { id: 'map-title' });
-  title.textContent = 'Five coloured lines, one per group of tools; each stop is a tool';
+  title.textContent = 'One coloured line per group of tools; each stop is a tool';
   svg.append(title);
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('width', W);
@@ -180,7 +181,24 @@ function render() {
     wrap.append(section);
   });
 
-  $('#empty').hidden = shown > 0;
+  const ex = extras.filter((t) => state.line === 'all' && matches(t));
+  const exWrap = $('#extras');
+  const exList = $('#extras-list');
+  exList.textContent = '';
+  ex.forEach((t) => {
+    const copy = el('button', { type: 'button', class: 'extra-copy', 'aria-label': 'Copy link to ' + t.name }, ['Copy link']);
+    copy.addEventListener('click', () => copyLink(t, copy));
+    exList.append(el('li', { class: 'extra' }, [
+      el('a', { class: 'extra-link', href: t.url, target: '_blank', rel: 'noopener' }, [
+        el('span', { class: 'extra-name', text: t.name }),
+        el('span', { class: 'extra-desc', text: t.desc }),
+      ]),
+      copy,
+    ]));
+  });
+  exWrap.hidden = ex.length === 0;
+
+  $('#empty').hidden = shown + ex.length > 0;
 }
 
 function focusTool(id) {
