@@ -86,6 +86,28 @@ Set `data-trigger="none"` if you don't want the floating button as well.
 You read messages in Data Studio under **Content → Feedback**. Filter on `app` to see one app, and change `status` as you
 work through them. `notes` is for your own comments.
 
+## Email notifications
+
+`directus-notify-setup.mjs` creates one Directus Flow, **Notify admin: new feedback**. Whenever a message arrives it emails you
+the app, type, message, reply address, page and a link that opens the item in Data Studio.
+
+```bash
+DIRECTUS_URL=https://YOUR-DIRECTUS-URL DIRECTUS_TOKEN=your-admin-token NOTIFY_EMAIL=you@example.com \
+  node directus-notify-setup.mjs              # create or update the flow
+# add --test-mail to send one test email and see exactly what Directus says
+# add --remove to delete the flow
+```
+
+- Run it again with a different `NOTIFY_EMAIL` to change who gets the emails. It replaces only its own flow.
+- Everything a visitor typed is shortened (the message to 600 characters) and HTML-escaped before it goes into the email, so a
+  hostile message shows up as plain text and cannot add links or scripts. The email is only ever sent to the address you set.
+- **It needs Directus to be able to send email.** If `--test-mail` fails, Directus has no working mail settings. Its default
+  method (`sendmail`) usually does not exist on hosted servers. Set `EMAIL_TRANSPORT=smtp` plus `EMAIL_SMTP_HOST`,
+  `EMAIL_SMTP_PORT`, `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASSWORD` and `EMAIL_FROM` in the server's environment and restart.
+  On Elestio, its built-in relay only sends from an address ending `@vm.elestio.app`.
+- You get one email per message. The widget allows at most 5 messages per browser per hour. If spam ever floods your inbox,
+  run with `--remove` and ask for a daily digest instead.
+
 ## Privacy
 
 - The widget sets no cookies. It remembers only how many messages this browser sent in the last hour (local storage), for rate limiting.
