@@ -21,7 +21,7 @@ Edit `tools-data.js`. Each entry looks like:
 
 ```js
 {
-  "line": "tabletennis",          // everyday | turkish | social | tabletennis | maps
+  "line": "tabletennis",          // everyday | turkish | tabletennis | maps | extras
   "name": "TT Bench",
   "url": "https://table-tennis-bench.vercel.app",
   "img": "img/table-tennis-bench.jpg",
@@ -29,7 +29,8 @@ Edit `tools-data.js`. Each entry looks like:
 }
 ```
 
-Order in the file is the order on the page. Line names, blurbs and order live at the top of `app.js`,
+Order in the file is the order on the page. Entries with `"line": "extras"` don't appear on the map; they
+show as a small text list ("Curated directories") near the bottom and need no screenshot. Line names, blurbs and order live at the top of `app.js`,
 and line colours are the `--line-*` variables at the top of `style.css`.
 
 ## Moving to its own repository

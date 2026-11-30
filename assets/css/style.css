@@ -2577,3 +2577,60 @@ textarea.form-input::-webkit-resizer { display: none; }
   .social-list { gap: 10px; padding-inline: 4px; }
   .social-item .social-link { width: 42px; height: 42px; font-size: 20px; }
 }
+
+/* subtle "curated directories" section under the tools */
+
+.extras {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--jet);
+}
+
+.extras-title { color: var(--light-gray); margin-bottom: 4px; }
+
+.extras-text {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  margin-bottom: 12px;
+}
+
+.extras-list { display: grid; gap: 6px; }
+
+.extra-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px 8px 12px;
+  border-radius: 10px;
+  transition: background var(--transition-1);
+}
+
+.extra-item:hover { background: var(--eerie-black-1); }
+
+.extra-link {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.extra-name {
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-400);
+}
+
+.extra-link:hover .extra-name,
+.extra-link:focus-visible .extra-name { color: var(--orange-yellow-crayola); }
+
+.extra-desc {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  line-height: 1.5;
+}
+
+@media (min-width: 580px) {
+  .extras-list { grid-template-columns: 1fr 1fr; }
+}
