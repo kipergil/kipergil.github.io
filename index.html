@@ -10,19 +10,28 @@
     content="Mustafa Faruk Kipergil — Senior Software Architect with 20+ years designing event-driven .NET systems on Azure. Six Microsoft Azure certifications. Based in Hertfordshire / London.">
   <meta property="og:title" content="Mustafa Kipergil - Senior Software Architect">
   <meta property="og:description"
-    content="Event-driven .NET & Azure architecture, AI-assisted delivery, and side-project tools for the table-tennis and UK Turkish communities.">
+    content="Event-driven .NET and Azure architecture, AI-assisted delivery, and free tools for table tennis players and the Turkish community in the UK.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kipergil.github.io/">
+  <meta property="og:site_name" content="Mustafa Kipergil">
+  <meta property="og:image" content="https://kipergil.github.io/assets/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mustafa Kipergil, Senior Software Architect, with his photo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://kipergil.github.io/">
 
   <!--
     - favicon
   -->
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=25">
+  <link rel="stylesheet" href="./assets/css/style.css?v=33">
 
   <!--
     - google font link
@@ -33,6 +42,8 @@
 </head>
 
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!--
     - #MAIN
@@ -59,7 +70,7 @@
         </div>
 
         <button class="info_more-btn" data-sidebar-btn aria-expanded="true" aria-label="Toggle contacts">
-          <span data-sidebar-btn-text>Hide Contacts</span>
+          <span data-sidebar-btn-text>Hide contacts</span>
 
           <ion-icon name="chevron-down"></ion-icon>
         </button>
@@ -128,7 +139,7 @@
       - #main-content
     -->
 
-    <div class="main-content">
+    <div class="main-content" id="main-content" tabindex="-1">
 
       <!--
         - #NAVBAR
@@ -599,100 +610,57 @@
             </li>
 
             <li class="project-item  active" data-filter-item data-category="everyday tools">
-              <a class="project-link" href="https://london-tourist-guide.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/london-trip-planner.jpg" alt="London Trip Planner screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">London Trip Planner</h3>
-
-                <p class="project-category">Everyday tools</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://london-tourist-guide.vercel.app" target="_blank" rel="noopener">London Trip Planner</a></h4>
                 <p class="project-text">A personalised London guide for first-time visitors: answer nine quick questions and get a day-by-day route on a map, with places to stay. Works offline.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://london-tourist-guide.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open London Trip Planner">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>london-tourist-guide.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support London Trip Planner on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://london-tourist-guide.vercel.app" aria-label="Copy link to London Trip Planner" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">london-tourist-guide.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://london-tourist-guide.vercel.app" target="_blank" rel="noopener" aria-label="Open London Trip Planner">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://london-tourist-guide.vercel.app" aria-label="Copy link to London Trip Planner">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support London Trip Planner on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://london-tourist-guide.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/london-trip-planner.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="everyday tools">
-              <a class="project-link" href="https://snapsteal.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/snapsteal.jpg" alt="SnapSteal screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">SnapSteal</h3>
-
-                <p class="project-category">Everyday tools</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://snapsteal.vercel.app" target="_blank" rel="noopener">SnapSteal</a></h4>
                 <p class="project-text">See it, snap it, steal the look: snap any outfit and SnapSteal tags every piece, with the closest match, cheaper lookalikes and pre-loved finds at UK and Turkish shops.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://snapsteal.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open SnapSteal">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>snapsteal.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support SnapSteal on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://snapsteal.vercel.app" aria-label="Copy link to SnapSteal" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">snapsteal.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://snapsteal.vercel.app" target="_blank" rel="noopener" aria-label="Open SnapSteal">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://snapsteal.vercel.app" aria-label="Copy link to SnapSteal">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support SnapSteal on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://snapsteal.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/snapsteal.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="everyday tools">
-              <a class="project-link" href="https://www.pingather.com" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/pingather.jpg" alt="PinGather screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">PinGather</h3>
-
-                <p class="project-category">Everyday tools</p>
-
-                <p class="project-text">Build shared collections with your community — places on a map, links that
-                  fill themselves in, or lists imported from a paste or screenshot.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://www.pingather.com" class="project-url-link" target="_blank" rel="noopener" title="Open PinGather">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>pingather.com</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support PinGather on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://www.pingather.com" aria-label="Copy link to PinGather" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://www.pingather.com" target="_blank" rel="noopener">PinGather</a></h4>
+                <p class="project-text">Build shared collections with your community — places on a map, links that fill themselves in, or lists imported from a paste or screenshot.</p>
+                <p class="project-url-text">pingather.com</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://www.pingather.com" target="_blank" rel="noopener" aria-label="Open PinGather">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://www.pingather.com" aria-label="Copy link to PinGather">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support PinGather on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://www.pingather.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/pingather.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-group  active" data-filter-item data-category="turkish community">
@@ -701,69 +669,39 @@
             </li>
 
             <li class="project-item  active" data-filter-item data-category="turkish community">
-              <a class="project-link" href="https://turkish-events-uk.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/turkish-events-uk.jpg" alt="Turkish Events UK screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Turkish Events UK</h3>
-
-                <p class="project-category">Turkish community</p>
-
-                <p class="project-text">A daily feed of Turkish events across the UK — concerts, talks, film, sport and
-                  community gatherings, refreshed every morning.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://turkish-events-uk.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open Turkish Events UK">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>turkish-events-uk.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Turkish Events UK on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://turkish-events-uk.vercel.app" aria-label="Copy link to Turkish Events UK" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://turkish-events-uk.vercel.app" target="_blank" rel="noopener">Turkish Events UK</a></h4>
+                <p class="project-text">A daily feed of Turkish events, currently covering London — concerts, talks, film, sport and community gatherings, refreshed every morning.</p>
+                <p class="project-url-text">turkish-events-uk.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://turkish-events-uk.vercel.app" target="_blank" rel="noopener" aria-label="Open Turkish Events UK">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://turkish-events-uk.vercel.app" aria-label="Copy link to Turkish Events UK">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Turkish Events UK on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://turkish-events-uk.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/turkish-events-uk.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="turkish community">
-              <a class="project-link" href="https://turkish-health-network-uk.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/turkish-health-network-uk.jpg" alt="Turkish Health Network UK screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Turkish Health Network UK</h3>
-
-                <p class="project-category">Turkish community</p>
-
-                <p class="project-text">Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and
-                  pharmacies, searchable by NHS / private and location.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://turkish-health-network-uk.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open Turkish Health Network UK">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>turkish-health-network-uk.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Turkish Health Network UK on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://turkish-health-network-uk.vercel.app" aria-label="Copy link to Turkish Health Network UK" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://turkish-health-network-uk.vercel.app" target="_blank" rel="noopener">Turkish Health Network UK</a></h4>
+                <p class="project-text">Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and pharmacies, searchable by NHS / private and location.</p>
+                <p class="project-url-text">turkish-health-network-uk.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://turkish-health-network-uk.vercel.app" target="_blank" rel="noopener" aria-label="Open Turkish Health Network UK">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://turkish-health-network-uk.vercel.app" aria-label="Copy link to Turkish Health Network UK">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Turkish Health Network UK on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://turkish-health-network-uk.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/turkish-health-network-uk.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-group  active" data-filter-item data-category="table tennis">
@@ -772,229 +710,129 @@
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-tools.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/table-tennis-tools.jpg" alt="Table Tennis Tools screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Table Tennis Tools</h3>
-
-                <p class="project-category">Table tennis</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-tools.vercel.app" target="_blank" rel="noopener">Table Tennis Tools</a></h4>
                 <p class="project-text">The home for all my table-tennis apps — open source, free forever and ad-free, from scorecards to umpiring to gear.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-tools.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open Table Tennis Tools">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-tools.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Table Tennis Tools on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-tools.vercel.app" aria-label="Copy link to Table Tennis Tools" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">table-tennis-tools.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-tools.vercel.app" target="_blank" rel="noopener" aria-label="Open Table Tennis Tools">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-tools.vercel.app" aria-label="Copy link to Table Tennis Tools">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Table Tennis Tools on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-tools.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/table-tennis-tools.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-camps.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/table-tennis-camps.jpg" alt="Table Tennis Camps screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Table Tennis Camps</h3>
-
-                <p class="project-category">Table tennis</p>
-
-                <p class="project-text">A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult,
-                  high-performance and residential.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-camps.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open Table Tennis Camps">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-camps.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Table Tennis Camps on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-camps.vercel.app" aria-label="Copy link to Table Tennis Camps" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-camps.vercel.app" target="_blank" rel="noopener">Table Tennis Camps</a></h4>
+                <p class="project-text">A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential.</p>
+                <p class="project-url-text">table-tennis-camps.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-camps.vercel.app" target="_blank" rel="noopener" aria-label="Open Table Tennis Camps">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-camps.vercel.app" aria-label="Copy link to Table Tennis Camps">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support Table Tennis Camps on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-camps.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/table-tennis-camps.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-scorecard-reader.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/rallysheet.jpg" alt="RallySheet scorecard reader screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">RallySheet</h3>
-
-                <p class="project-category">Table tennis</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-scorecard-reader.vercel.app" target="_blank" rel="noopener">RallySheet</a></h4>
                 <p class="project-text">Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-scorecard-reader.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open RallySheet">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-scorecard-reader.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support RallySheet on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-scorecard-reader.vercel.app" aria-label="Copy link to RallySheet" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">table-tennis-scorecard-reader.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-scorecard-reader.vercel.app" target="_blank" rel="noopener" aria-label="Open RallySheet">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-scorecard-reader.vercel.app" aria-label="Copy link to RallySheet">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support RallySheet on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-scorecard-reader.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/rallysheet.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-umpire-study.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/tt-umpire-study.jpg" alt="TT Umpire Study screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">TT Umpire Study</h3>
-
-                <p class="project-category">Table tennis</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-umpire-study.vercel.app" target="_blank" rel="noopener">TT Umpire Study</a></h4>
                 <p class="project-text">Learn the ITTF laws like an umpire with daily spaced-repetition flashcards, practice tests and a doubles serving-order trainer.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-umpire-study.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open TT Umpire Study">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-umpire-study.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Umpire Study on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-umpire-study.vercel.app" aria-label="Copy link to TT Umpire Study" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">table-tennis-umpire-study.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-umpire-study.vercel.app" target="_blank" rel="noopener" aria-label="Open TT Umpire Study">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-umpire-study.vercel.app" aria-label="Copy link to TT Umpire Study">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Umpire Study on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-umpire-study.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/tt-umpire-study.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-scoreboard-zeta.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/tt-scoreboard.jpg" alt="TT Scoreboard screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">TT Scoreboard</h3>
-
-                <p class="project-category">Table tennis</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-scoreboard-zeta.vercel.app" target="_blank" rel="noopener">TT Scoreboard</a></h4>
                 <p class="project-text">An offline digital scoreboard for umpires — scores, service order, timers, cards and full match history.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-scoreboard-zeta.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open TT Scoreboard">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-scoreboard-zeta.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Scoreboard on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-scoreboard-zeta.vercel.app" aria-label="Copy link to TT Scoreboard" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">table-tennis-scoreboard-zeta.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-scoreboard-zeta.vercel.app" target="_blank" rel="noopener" aria-label="Open TT Scoreboard">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-scoreboard-zeta.vercel.app" aria-label="Copy link to TT Scoreboard">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Scoreboard on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-scoreboard-zeta.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/tt-scoreboard.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://table-tennis-bench.vercel.app" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/table-tennis-bench.jpg" alt="TT Bench screenshot" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">TT Bench</h3>
-
-                <p class="project-category">Table tennis</p>
-
-                <p class="project-text">Search, filter and compare 90+ rubbers, blades, bats, tables, balls and robots
-                  side by side on a normalised 10-point scale.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://table-tennis-bench.vercel.app" class="project-url-link" target="_blank" rel="noopener" title="Open TT Bench">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>table-tennis-bench.vercel.app</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Bench on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://table-tennis-bench.vercel.app" aria-label="Copy link to TT Bench" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://table-tennis-bench.vercel.app" target="_blank" rel="noopener">TT Bench</a></h4>
+                <p class="project-text">Search, filter and compare 90+ rubbers, blades, bats, tables, balls and robots side by side on a normalised 10-point scale.</p>
+                <p class="project-url-text">table-tennis-bench.vercel.app</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://table-tennis-bench.vercel.app" target="_blank" rel="noopener" aria-label="Open TT Bench">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://table-tennis-bench.vercel.app" aria-label="Copy link to TT Bench">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Bench on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://table-tennis-bench.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/table-tennis-bench.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="table tennis">
-              <a class="project-link" href="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-ttvenues.jpg" alt="TT Venues — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">TT Venues</h3>
-
-                <p class="project-category">Table tennis</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" target="_blank" rel="noopener">TT Venues</a></h4>
                 <p class="project-text">36 table-tennis clubs, centres and ping-pong bars around the UK, mostly in and around London, on a shared Google Maps list.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" class="project-url-link" target="_blank" rel="noopener" title="Open TT Venues">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/BXR7gQ7UMRn5Qdc67</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Venues on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" aria-label="Copy link to TT Venues" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/BXR7gQ7UMRn5Qdc67</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" target="_blank" rel="noopener" aria-label="Open TT Venues">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" aria-label="Copy link to TT Venues">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support TT Venues on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/BXR7gQ7UMRn5Qdc67" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-ttvenues.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-group  active" data-filter-item data-category="community maps">
@@ -1003,163 +841,93 @@
             </li>
 
             <li class="project-item  active" data-filter-item data-category="community maps">
-              <a class="project-link" href="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-obur.jpg" alt="UK'de yaşayan oburların favori mekanları — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK'de yaşayan oburların favori mekanları</h3>
-
-                <p class="project-category">Community maps</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" target="_blank" rel="noopener">UK&#x27;de yaşayan oburların favori mekanları</a></h4>
                 <p class="project-text">535 places recommended by our WhatsApp group of food lovers living in the UK — restaurants, cafés and street food.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" class="project-url-link" target="_blank" rel="noopener" title="Open UK'de yaşayan oburların favori mekanları">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/RyagFgXMqPsjFhJN7</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK'de yaşayan oburların favori mekanları on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" aria-label="Copy link to UK'de yaşayan oburların favori mekanları" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/RyagFgXMqPsjFhJN7</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" target="_blank" rel="noopener" aria-label="Open UK&#x27;de yaşayan oburların favori mekanları">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" aria-label="Copy link to UK&#x27;de yaşayan oburların favori mekanları">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK&#x27;de yaşayan oburların favori mekanları on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/RyagFgXMqPsjFhJN7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-obur.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="community maps">
-              <a class="project-link" href="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-market.jpg" alt="UK Turkish Supermarkets — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK Turkish Supermarkets</h3>
-
-                <p class="project-category">Community maps</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" target="_blank" rel="noopener">UK Turkish Supermarkets</a></h4>
                 <p class="project-text">84 Turkish supermarkets, food centres and greengrocers across the UK, all on one map.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" class="project-url-link" target="_blank" rel="noopener" title="Open UK Turkish Supermarkets">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/4Mj8xaYNxqjCC5CN9</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Turkish Supermarkets on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" aria-label="Copy link to UK Turkish Supermarkets" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/4Mj8xaYNxqjCC5CN9</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" target="_blank" rel="noopener" aria-label="Open UK Turkish Supermarkets">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" aria-label="Copy link to UK Turkish Supermarkets">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Turkish Supermarkets on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/4Mj8xaYNxqjCC5CN9" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-market.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="community maps">
-              <a class="project-link" href="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-baklava.jpg" alt="UK Baklava &amp; Tatlı — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK Baklava &amp; Tatlı</h3>
-
-                <p class="project-category">Community maps</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" target="_blank" rel="noopener">UK Baklava &amp; Tatlı</a></h4>
                 <p class="project-text">37 places for baklava, künefe and Turkish desserts around the UK.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" class="project-url-link" target="_blank" rel="noopener" title="Open UK Baklava &amp; Tatlı">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/2ds6exaBGefK3oBk6</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Baklava &amp; Tatlı on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" aria-label="Copy link to UK Baklava &amp; Tatlı" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/2ds6exaBGefK3oBk6</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" target="_blank" rel="noopener" aria-label="Open UK Baklava &amp; Tatlı">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" aria-label="Copy link to UK Baklava &amp; Tatlı">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Baklava &amp; Tatlı on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/2ds6exaBGefK3oBk6" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-baklava.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="community maps">
-              <a class="project-link" href="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-lahmacun.jpg" alt="UK Lahmacun &amp; Pide — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK Lahmacun &amp; Pide</h3>
-
-                <p class="project-category">Community maps</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" target="_blank" rel="noopener">UK Lahmacun &amp; Pide</a></h4>
                 <p class="project-text">14 hand-picked spots for proper stone-oven lahmacun and pide.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" class="project-url-link" target="_blank" rel="noopener" title="Open UK Lahmacun &amp; Pide">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/o8aZ6p7sxSj6UcdbA</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Lahmacun &amp; Pide on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" aria-label="Copy link to UK Lahmacun &amp; Pide" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/o8aZ6p7sxSj6UcdbA</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" target="_blank" rel="noopener" aria-label="Open UK Lahmacun &amp; Pide">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" aria-label="Copy link to UK Lahmacun &amp; Pide">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Lahmacun &amp; Pide on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/o8aZ6p7sxSj6UcdbA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-lahmacun.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
             <li class="project-item  active" data-filter-item data-category="community maps">
-              <a class="project-link" href="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" target="_blank" rel="noopener">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="map-outline" aria-hidden="true"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/tools/map-gardens.jpg" alt="UK Houses &amp; Gardens — Google Maps list" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">UK Houses &amp; Gardens</h3>
-
-                <p class="project-category">Community maps</p>
-
+              <div class="project-body">
+                <h4 class="project-title"><a href="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" target="_blank" rel="noopener">UK Houses &amp; Gardens</a></h4>
                 <p class="project-text">122 stately homes, castles, parks and National Trust gardens across the UK, for weekend days out.</p>
-
-              </a>
-              <div class="project-url">
-                <a href="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" class="project-url-link" target="_blank" rel="noopener" title="Open UK Houses &amp; Gardens">
-                  <ion-icon name="link-outline" aria-hidden="true"></ion-icon>
-                  <span>maps.app.goo.gl/aryAd2bTEjGj6eKY7</span>
-                </a>
-                <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Houses &amp; Gardens on Ko-fi" title="Support this tool on Ko-fi">
-                  <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
-                </a>
-                <button type="button" class="project-url-copy" data-copy-url="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" aria-label="Copy link to UK Houses &amp; Gardens" title="Copy link">
-                  <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-                </button>
+                <p class="project-url-text">maps.app.goo.gl/aryAd2bTEjGj6eKY7</p>
+                <div class="project-actions">
+                  <a class="project-open" href="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" target="_blank" rel="noopener" aria-label="Open UK Houses &amp; Gardens">Open</a>
+                  <button type="button" class="project-copy" data-copy-url="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" aria-label="Copy link to UK Houses &amp; Gardens">Copy link</button>
+                  <a href="https://ko-fi.com/kipergil" class="project-url-support" target="_blank" rel="noopener" aria-label="Support UK Houses &amp; Gardens on Ko-fi" title="Support this tool on Ko-fi">
+                    <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+                  </a>
+                </div>
               </div>
+              <a class="project-shot" href="https://maps.app.goo.gl/aryAd2bTEjGj6eKY7" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img src="./assets/images/tools/map-gardens.jpg" alt="" loading="lazy" width="640" height="430">
+              </a>
             </li>
 
           </ul>
@@ -1194,7 +962,7 @@
           <aside class="support-callout support-callout--end" aria-label="Support my tools on Ko-fi">
           <div class="support-callout-icon" aria-hidden="true">☕</div>
           <div class="support-callout-text">
-            <h3 class="support-callout-title">Like these tools? Buy me a coffee!</h3>
+            <h3 class="support-callout-title">Like these tools? Buy me a coffee.</h3>
             <p class="support-callout-sub">
               Every tool here is <strong>free and ad-free</strong>, built in my evenings and weekends for the
               community. If one saved you time or helped your club, a coffee keeps them online and funds the next one.
@@ -1276,6 +1044,8 @@
 
           </ul>
 
+          <p class="contact-privacy"><a href="./privacy.html">How feedback and visits are handled</a></p>
+
         </section>
 
       </article>
@@ -1292,7 +1062,7 @@
   <!--
     - custom js link
   -->
-  <script src="./assets/js/script.js?v=9"></script>
+  <script src="./assets/js/script.js?v=29"></script>
 
   <!--
     - ionicon link

@@ -16,7 +16,16 @@ const setSidebarOpen = function (open) {
   if (!sidebar) return;
   sidebar.classList.toggle("active", open);
   if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", open);
-  if (sidebarBtnText) sidebarBtnText.innerText = open ? "Hide Contacts" : "Show Contacts";
+  if (sidebarBtnText) {
+    const label = open ? "Hide contacts" : "Show contacts";
+    if (sidebarBtnText.textContent !== label) {
+      sidebarBtnText.classList.add("is-swapping");
+      setTimeout(function () {
+        sidebarBtnText.textContent = label;
+        sidebarBtnText.classList.remove("is-swapping");
+      }, 200);
+    }
+  }
 }
 
 if (sidebar && sidebarBtn) {
@@ -131,20 +140,75 @@ const copyText = function (text) {
 
 const copyButtons = document.querySelectorAll("[data-copy-url]");
 
+// small status message, used when the clipboard is blocked
+let toastTimer;
+const showToast = function (message) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add("is-on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, 3200);
+};
+
 for (let i = 0; i < copyButtons.length; i++) {
   copyButtons[i].addEventListener("click", function () {
     const btn = this;
     const icon = btn.querySelector("ion-icon");
+    const isText = btn.classList.contains("project-copy");
+    if (isText && !btn.dataset.label) btn.dataset.label = btn.textContent;
+
     copyText(btn.dataset.copyUrl).then(function () {
       btn.classList.add("copied");
       if (icon) icon.setAttribute("name", "checkmark-outline");
+      if (isText) btn.textContent = "Copied";
       clearTimeout(btn.copyTimer);
       btn.copyTimer = setTimeout(function () {
         btn.classList.remove("copied");
         if (icon) icon.setAttribute("name", "copy-outline");
+        if (isText) btn.textContent = btn.dataset.label;
       }, 1600);
     }).catch(function () {
-      window.prompt("Copy this link:", btn.dataset.copyUrl);
+      // clipboard blocked: select the address on the page so it can be copied by hand
+      const row = btn.closest(".project-body");
+      const urlEl = row && row.querySelector(".project-url-text");
+      if (urlEl) {
+        const range = document.createRange();
+        range.selectNodeContents(urlEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      showToast("Couldn't copy the link. It's selected, so you can copy it by hand.");
     });
   });
 }
+
+
+
+// scroll reveal: sections rise and fade in once as they enter the view
+(function () {
+  const targets = document.querySelectorAll(
+    ".about-text, .service-item, .timeline-item, .cert-item, .skills-item, .project-group, .extras, .support-callout, .contact-action, .contact-note, .tools-intro"
+  );
+  if (!("IntersectionObserver" in window) || !targets.length) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  targets.forEach(function (el) {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+})();

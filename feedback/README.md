@@ -68,6 +68,7 @@ All are optional attributes on the script tag, except `data-endpoint`.
 | `data-variant` | `pill` shows the word "Feedback" next to the icon | small round icon |
 | `data-label` | Tooltip and screen-reader name of the icon | Feedback / Geri bildirim |
 | `data-title`, `data-intro` | Replace the heading and the line under it | built-in text |
+| `data-privacy` | Address of your privacy page, shown as a small link under the Send button. `none` hides it. | `https://kipergil.github.io/privacy.html` |
 | `data-trigger` | `none` hides the floating button | button shown |
 | `data-collection` | Directus collection name | `feedback` |
 
@@ -136,7 +137,7 @@ Add `&nav=1` to pretend the site has a bottom menu.
 
 | File | Purpose |
 |---|---|
-| `feedback.js` | The widget (about 15 KB, no build step). Apps load it from this address, so an update reaches them all within minutes with no app changes. |
+| `feedback.js` | The widget (about 17 KB, no build step). Apps load it from this address, so an update reaches them all within minutes with no app changes. |
 | `directus-setup.mjs` | Creates the collection and permissions in Directus |
 | `demo.html` | Test page |
 

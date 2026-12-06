@@ -1,0 +1,71 @@
+/* Standalone text pages (404, privacy). Reuses the colour tokens from style.css. */
+
+.simple-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.simple-card {
+  width: min(640px, 100%);
+  background: var(--eerie-black-2);
+  border: 1px solid var(--jet);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: var(--shadow-1);
+}
+
+.simple-card h1 {
+  color: var(--white-2);
+  font-size: var(--fs-1);
+  font-weight: var(--fw-600);
+  margin-bottom: 16px;
+}
+
+.simple-card h2 {
+  color: var(--white-2);
+  font-size: var(--fs-3);
+  font-weight: var(--fw-500);
+  margin: 32px 0 8px;
+}
+
+.simple-card p,
+.simple-card li {
+  color: var(--light-gray);
+  font-size: var(--fs-5);
+  font-weight: var(--fw-300);
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.simple-card p + p { margin-top: 12px; }
+
+.simple-card ul { margin: 8px 0 12px 20px; }
+.simple-card li { list-style: disc; }
+
+.simple-card a:not(.simple-btn) {
+  display: inline;
+  color: var(--orange-yellow-crayola);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.simple-meta { color: var(--light-gray-70); font-size: var(--fs-7); margin-bottom: 8px; }
+
+.simple-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+
+.simple-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-600);
+  transition: var(--transition-1);
+}
+
+.simple-btn:hover { filter: brightness(1.06); }
+.simple-btn:active { transform: scale(0.98); }

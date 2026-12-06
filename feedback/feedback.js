@@ -1,4 +1,4 @@
-/*! Feedback widget 1.1.0
+/*! Feedback widget 1.2.1
  *  One script for every app: a small "Feedback" button that sends messages to a Directus collection and records
  *  which site and page they came from. No dependencies, no cookies. Styles live in a shadow root, so it never
  *  clashes with the host app's CSS.
@@ -19,13 +19,15 @@
  *    data-variant     "pill" shows the word next to the icon instead of a small round icon
  *    data-title       Panel heading
  *    data-intro       Line under the heading
+ *    data-privacy     Address of your privacy page (default: https://kipergil.github.io/privacy.html);
+ *                     use "none" to hide the link
  *    data-trigger     "none" hides the floating button; open it from your own element
  *                     with <button data-feedback-open> or AppFeedback.open()
  */
 (function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.1';
   var script = document.currentScript || document.querySelector('script[data-endpoint][src*="feedback"]');
   if (!script || window.AppFeedback) return;
 
@@ -43,7 +45,7 @@
       message: 'Your message', placeholder: "Tell me what you think, what's missing, or what went wrong…",
       email: 'Email (optional)', emailHint: "Only if you'd like a reply.",
       send: 'Send', sending: 'Sending…', close: 'Close',
-      thanksTitle: 'Thank you!', thanks: 'Your message is on its way to me. It really helps.', done: 'Done',
+      thanksTitle: 'Thanks for the feedback', thanks: 'Your message is on its way to me. It really helps.', done: 'Done', privacy: 'How your message is used',
       errShort: 'Please write a little more (at least 3 characters).',
       errEmail: "That email address doesn't look right.",
       errSend: "Couldn't send your message. Check your connection and try again.",
@@ -55,7 +57,7 @@
       message: 'Mesajın', placeholder: 'Ne düşündüğünü, neyin eksik olduğunu ya da neyin yanlış gittiğini yaz…',
       email: 'E-posta (isteğe bağlı)', emailHint: 'Yalnızca cevap istersen.',
       send: 'Gönder', sending: 'Gönderiliyor…', close: 'Kapat',
-      thanksTitle: 'Teşekkürler!', thanks: 'Mesajın bana ulaştı. Çok işe yarıyor.', done: 'Tamam',
+      thanksTitle: 'Geri bildirimin için teşekkürler', thanks: 'Mesajın bana ulaştı. Çok işe yarıyor.', done: 'Tamam', privacy: 'Mesajın nasıl kullanılır',
       errShort: 'Lütfen biraz daha yaz (en az 3 karakter).',
       errEmail: 'E-posta adresi doğru görünmüyor.',
       errSend: 'Mesaj gönderilemedi. Bağlantını kontrol edip tekrar dene.',
@@ -102,55 +104,60 @@
   var offsetPx = parseInt(cfg.offset, 10);
   var hasOffset = isFinite(offsetPx) && offsetPx >= 0;
   var pill = cfg.variant === 'pill';
+  var privacyUrl = cfg.privacy === 'none' ? '' : (cfg.privacy || 'https://kipergil.github.io/privacy.html');
   var custom = /^#[0-9a-f]{6}$/i.test(cfg.color || '');
 
   var css = [
     ':host{all:initial}',
     '*,*::before,*::after{box-sizing:border-box}',
     '[hidden]{display:none!important}',
-    ':host{--bg:#fff;--text:#17213A;--muted:#5B6578;--line:#D8DDE6;--field:#F4F6F9;--accent:' + (custom ? cfg.color : '#17213A') + ';--on-accent:' + (custom ? onAccent(cfg.color) : '#fff') + ';--err:#B3261E;--focus:#2457D6;--offset:' + (hasOffset ? offsetPx : 20) + 'px}',
+    ':host{--bg:#fff;--text:#17213A;--muted:#5B6578;--line:#D8DDE6;--field:#F4F6F9;--accent:' + (custom ? cfg.color : '#17213A') + ';--on-accent:' + (custom ? onAccent(cfg.color) : '#fff') + ';--err:#B3261E;--focus:#2457D6;--ease:cubic-bezier(0.22,1,0.36,1);--offset:' + (hasOffset ? offsetPx : 20) + 'px}',
     hasOffset ? '' : '@media (max-width:768px){:host{--offset:88px}}',
-    custom ? '' : '@media (prefers-color-scheme:dark){:host{--bg:#1B2233;--text:#EEF1F7;--muted:#A8B3CB;--line:#2F3A55;--field:#121827;--accent:#EEF1F7;--on-accent:#17213A;--err:#FF8A80;--focus:#8FB0FF}}',
+    custom ? '' : '@media (prefers-color-scheme:dark){:host{--bg:#1F1F1F;--text:#EDEDED;--muted:#A8A8A8;--line:#313131;--field:#181818;--accent:#EDEDED;--on-accent:#131209;--err:#FF8A80;--focus:#8FB0FF}}',
     '.ui{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}',
     'button,input,textarea{font:inherit;color:inherit}',
     ':focus-visible{outline:3px solid var(--focus);outline-offset:2px}',
-    '.fab{position:fixed;bottom:calc(var(--offset) + env(safe-area-inset-bottom,0px));' + side + ':16px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer;opacity:.92;box-shadow:0 4px 14px rgba(0,0,0,.28)}',
+    '.fab{position:fixed;bottom:calc(var(--offset) + env(safe-area-inset-bottom,0px));' + side + ':16px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;cursor:pointer;opacity:.92;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}',
+    '.fab:active,.send:active,.again:active,.x:active{transform:scale(.98)}',
+    '.send,.again,.x{transition:transform 300ms var(--ease),opacity 300ms var(--ease),background 300ms var(--ease)}',
     '.fab:hover,.fab:focus-visible{opacity:1}',
     '.fab .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '.fab.pill{width:auto;height:auto;min-height:44px;padding:0 16px}',
     '.fab.pill .lbl{position:static;width:auto;height:auto;overflow:visible;clip:auto}',
     '.fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.backdrop{display:none}',
-    '.panel{position:fixed;z-index:2147483001;bottom:calc(var(--offset) + 52px + env(safe-area-inset-bottom,0px));' + side + ':16px;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - var(--offset) - 76px);overflow:auto;padding:18px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3)}',
-    '@media (prefers-reduced-motion:no-preference){.panel{animation:rise .18s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}',
+    '.panel{position:fixed;z-index:2147483001;bottom:calc(var(--offset) + 52px + env(safe-area-inset-bottom,0px));' + side + ':16px;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - var(--offset) - 76px);max-height:calc(100dvh - var(--offset) - 76px);overflow:auto;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3)}',
+    '@media (prefers-reduced-motion:no-preference){.panel{animation:rise 300ms var(--ease)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}',
     '.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}',
     'h2{margin:0;font-size:18px;line-height:1.25;font-weight:700}',
-    '.x{flex-shrink:0;width:32px;height:32px;margin:-4px -6px 0 0;border:0;border-radius:8px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}',
+    '.x{flex-shrink:0;width:32px;height:32px;margin:-4px -8px 0 0;border:0;border-radius:8px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}',
     '.x:hover{background:var(--field);color:var(--text)}',
-    '.intro{margin:6px 0 14px;color:var(--muted)}',
-    '.types{display:flex;gap:8px;margin:0 0 14px;padding:0;border:0}',
+    '.intro{margin:8px 0 16px;color:var(--muted)}',
+    '.types{display:flex;gap:8px;margin:0 0 16px;padding:0;border:0}',
     '.types legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}',
     '.types label{flex:1}',
     '.types input{position:absolute;opacity:0;pointer-events:none}',
-    '.types span{display:block;padding:8px 6px;text-align:center;font-weight:600;font-size:14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}',
+    '.types span{display:block;padding:8px 8px;text-align:center;font-weight:600;font-size:14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}',
     '.types input:checked+span{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}',
     '.types input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}',
     '.field{display:block;margin:0 0 12px}',
-    '.field>span{display:block;margin-bottom:5px;font-weight:600;font-size:14px}',
+    '.field>span{display:block;margin-bottom:4px;font-weight:600;font-size:14px}',
     '.field small{display:block;margin-top:4px;color:var(--muted);font-size:13px}',
-    'textarea,input[type=email]{width:100%;padding:10px 12px;font-size:16px;background:var(--field);border:1.5px solid var(--line);border-radius:10px}',
+    'textarea,input[type=email]{width:100%;padding:12px 12px;font-size:16px;background:var(--field);border:1.5px solid var(--line);border-radius:12px}',
     'textarea{min-height:104px;resize:vertical}',
     'textarea:focus,input[type=email]:focus{outline:none;border-color:var(--focus)}',
+    '.privacy{display:block;margin-top:12px;text-align:center;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}',
+    '.privacy:hover{color:var(--text)}',
     '.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}',
     '.msg{min-height:20px;margin:0 0 8px;color:var(--err);font-size:14px}',
-    '.send,.again{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}',
+    '.send,.again{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:700;cursor:pointer}',
     '.send[disabled]{opacity:.6;cursor:default}',
-    '.done{padding:14px 0 4px;text-align:center}',
-    '.done h2{margin-bottom:6px}',
+    '.done{padding:16px 0 4px;text-align:center}',
+    '.done h2{margin-bottom:8px}',
     '.done p{margin:0 0 16px;color:var(--muted)}',
     '@media (max-width:520px){',
     '.backdrop{display:block;position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5)}',
-    '.panel{left:0;right:0;bottom:0;width:auto;max-width:none;max-height:92vh;z-index:2147483002;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}',
+    '.panel{left:0;right:0;bottom:0;width:auto;max-width:none;max-height:92vh;max-height:92dvh;z-index:2147483002;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}',
     '}'
   ].join('');
 
@@ -179,6 +186,7 @@
     '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<p class="msg" role="alert"></p>' +
     '<button class="send" type="submit">' + esc(t.send) + '</button>' +
+    (privacyUrl ? '<a class="privacy" href="' + esc(privacyUrl) + '" target="_blank" rel="noopener">' + esc(t.privacy) + '</a>' : '') +
     '</form>' +
     '<div class="done" hidden><h2>' + esc(t.thanksTitle) + '</h2><p>' + esc(t.thanks) + '</p>' +
     '<button class="again" type="button">' + esc(t.done) + '</button></div>' +
