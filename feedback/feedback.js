@@ -1,4 +1,4 @@
-/*! Feedback widget 1.2.0
+/*! Feedback widget 1.2.1
  *  One script for every app: a small "Feedback" button that sends messages to a Directus collection and records
  *  which site and page they came from. No dependencies, no cookies. Styles live in a shadow root, so it never
  *  clashes with the host app's CSS.
@@ -27,7 +27,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var script = document.currentScript || document.querySelector('script[data-endpoint][src*="feedback"]');
   if (!script || window.AppFeedback) return;
 
@@ -113,7 +113,7 @@
     '[hidden]{display:none!important}',
     ':host{--bg:#fff;--text:#17213A;--muted:#5B6578;--line:#D8DDE6;--field:#F4F6F9;--accent:' + (custom ? cfg.color : '#17213A') + ';--on-accent:' + (custom ? onAccent(cfg.color) : '#fff') + ';--err:#B3261E;--focus:#2457D6;--ease:cubic-bezier(0.22,1,0.36,1);--offset:' + (hasOffset ? offsetPx : 20) + 'px}',
     hasOffset ? '' : '@media (max-width:768px){:host{--offset:88px}}',
-    custom ? '' : '@media (prefers-color-scheme:dark){:host{--bg:#1B2233;--text:#EEF1F7;--muted:#A8B3CB;--line:#2F3A55;--field:#121827;--accent:#EEF1F7;--on-accent:#17213A;--err:#FF8A80;--focus:#8FB0FF}}',
+    custom ? '' : '@media (prefers-color-scheme:dark){:host{--bg:#1F1F1F;--text:#EDEDED;--muted:#A8A8A8;--line:#313131;--field:#181818;--accent:#EDEDED;--on-accent:#131209;--err:#FF8A80;--focus:#8FB0FF}}',
     '.ui{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text)}',
     'button,input,textarea{font:inherit;color:inherit}',
     ':focus-visible{outline:3px solid var(--focus);outline-offset:2px}',

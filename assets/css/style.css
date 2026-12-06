@@ -18,53 +18,26 @@
    * colors
    */
 
-  /* gradient */
+  /* flat surfaces and the one gradient on the site (page titles) */
 
-  --bg-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(240, 1%, 25%) 3%, 
-    hsl(0, 0%, 19%) 97%
-  );
-  --bg-gradient-jet: linear-gradient(
-    to bottom right, 
-    hsla(240, 1%, 18%, 0.251) 0%, 
-    hsla(240, 2%, 11%, 0) 100%
-  ), hsl(240, 2%, 13%);
-  --bg-gradient-yellow-1: linear-gradient(
-    to bottom right, 
-    hsl(45, 100%, 71%) 0%, 
-    hsla(36, 100%, 69%, 0) 50%
-  );
-  --bg-gradient-yellow-2: linear-gradient(
-    135deg, 
-    hsla(45, 100%, 71%, 0.251) 0%, 
-    hsla(35, 100%, 68%, 0) 59.86%
-  ), hsl(240, 2%, 13%);
-  --border-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(0, 0%, 25%) 0%, 
-    hsla(0, 0%, 25%, 0) 50%
-  );
-  --text-gradient-yellow: linear-gradient(
-    to right, 
-    hsl(45, 100%, 72%), 
-    hsl(35, 100%, 68%)
-  );
+  --frame: var(--jet);
+  --surface-inset: var(--eerie-black-1);
+  --surface-raised: var(--onyx);
+  --title-gradient: linear-gradient(to right, #FFFFFF, #9B9B9B);
 
   /* solid */
 
-  --jet: hsl(0, 0%, 22%);
-  --onyx: hsl(240, 1%, 17%);
-  --eerie-black-1: hsl(240, 2%, 13%);
-  --eerie-black-2: hsl(240, 2%, 12%);
-  --smoky-black: hsl(0, 0%, 7%);
+  --jet: #313131;
+  --onyx: #272727;
+  --eerie-black-1: #181818;
+  --eerie-black-2: #1F1F1F;
+  --smoky-black: #131209;
   --white-1: hsl(0, 0%, 100%);
   --white-2: hsl(0, 0%, 98%);
   --orange-yellow-crayola: hsl(45, 100%, 72%);
   --vegas-gold: hsl(45, 54%, 58%);
   --light-gray: hsl(0, 0%, 84%);
   --light-gray-70: hsla(0, 0%, 84%, 0.7);
-  --bittersweet-shimmer: hsl(0, 43%, 51%);
 
   /**
    * typography
@@ -93,11 +66,11 @@
    * shadow
    */
   
-  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
-  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
-  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
-  --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.15);
-  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
+  --shadow-1: 0 8px 24px hsla(51, 64%, 2%, 0.4);
+  --shadow-2: 0 16px 30px hsla(51, 64%, 2%, 0.4);
+  --shadow-3: 0 16px 40px hsla(51, 64%, 2%, 0.4);
+  --shadow-4: 0 25px 50px hsla(51, 64%, 2%, 0.25);
+  --shadow-5: 0 24px 80px hsla(51, 64%, 2%, 0.4);
 
   /**
    * transition
@@ -176,7 +149,7 @@ article {
 
 .icon-box {
   position: relative;
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   width: 30px;
   height: 30px;
   border-radius: 8px;
@@ -242,13 +215,13 @@ article.active {
   left: 0;
   width: 30px;
   height: 3px;
-  background: var(--text-gradient-yellow);
+  background: var(--orange-yellow-crayola);
   border-radius: 3px;
 }
 
 .content-card {
   position: relative;
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   padding: 15px;
   padding-top: 45px;
   border-radius: 14px;
@@ -261,7 +234,7 @@ article.active {
   content: "";
   position: absolute;
   inset: 1px;
-  background: var(--bg-gradient-jet);
+  background: var(--surface-inset);
   border-radius: inherit;
   z-index: -1;
 }
@@ -300,7 +273,7 @@ main {
 }
 
 .avatar-box {
-  background: var(--bg-gradient-onyx);
+  background: var(--surface-raised);
   border-radius: 20px;
 }
 
@@ -329,7 +302,7 @@ main {
   border-radius: 0 15px;
   font-size: 13px;
   color: var(--orange-yellow-crayola);
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   padding: 10px;
   box-shadow: var(--shadow-2);
   transition: var(--transition-1);
@@ -341,16 +314,19 @@ main {
   position: absolute;
   inset: 1px;
   border-radius: inherit;
-  background: var(--bg-gradient-jet);
+  background: var(--surface-inset);
   transition: var(--transition-1);
   z-index: -1;
 }
 
 .info_more-btn:hover,
-.info_more-btn:focus { background: var(--bg-gradient-yellow-1); }
+.info_more-btn:focus-visible {
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+}
 
 .info_more-btn:hover::before,
-.info_more-btn:focus::before { background: var(--bg-gradient-yellow-2); }
+.info_more-btn:focus-visible::before { background: var(--orange-yellow-crayola); }
 
 .info_more-btn span { display: none; }
 
@@ -392,7 +368,7 @@ main {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: hsla(240, 1%, 17%, 0.75);
+  background: rgba(39, 39, 39, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid var(--jet);
   border-radius: 12px 12px 0 0;
@@ -453,7 +429,7 @@ main {
 
 .service-item {
   position: relative;
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   padding: 20px;
   border-radius: 14px;
   box-shadow: var(--shadow-2);
@@ -464,7 +440,7 @@ main {
   content: "";
   position: absolute;
   inset: 1px;
-  background: var(--bg-gradient-jet);
+  background: var(--surface-inset);
   border-radius: inherit;
   z-index: -1;
 }
@@ -558,7 +534,7 @@ main {
   left: -33px;
   height: 6px;
   width: 6px;
-  background: var(--text-gradient-yellow);
+  background: var(--orange-yellow-crayola);
   border-radius: 50%;
   box-shadow: 0 0 0 4px var(--jet);
 }
@@ -647,7 +623,7 @@ main {
   border-radius: 8px;
 }
 
-.select-item button:hover { --eerie-black-2: hsl(240, 2%, 20%); }
+.select-item button:hover { --eerie-black-2: #272727; }
 
 .project-list {
   display: grid;
@@ -691,7 +667,7 @@ main {
   transition: var(--transition-1);
 }
 
-.project-item > a:hover .project-img::before { background: hsla(0, 0%, 0%, 0.5); }
+.project-item > a:hover .project-img::before { background: rgba(19, 18, 9, 0.5); }
 
 .project-item-icon-box {
   --scale: 0.8;
@@ -1047,9 +1023,9 @@ main {
     * shadow
     */
 
-    --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.125);
-    --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.125);
-    --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.125);
+    --shadow-1: 0 8px 24px hsla(51, 64%, 2%, 0.2);
+    --shadow-2: 0 16px 30px hsla(51, 64%, 2%, 0.2);
+    --shadow-3: 0 16px 40px hsla(51, 64%, 2%, 0.2);
 
   }
 
@@ -1245,7 +1221,7 @@ main {
 .contact-note a {
   display: inline;
   color: var(--orange-yellow-crayola);
-  border-bottom: 1px solid hsla(45, 100%, 72%, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, var(--orange-yellow-crayola) 35%, transparent);
   transition: var(--transition-1);
 }
 
@@ -1325,7 +1301,7 @@ main {
 
 .project-item:hover,
 .project-item:focus-within {
-  border-color: hsla(45, 100%, 72%, 0.45);
+  border-color: color-mix(in srgb, var(--orange-yellow-crayola) 45%, transparent);
   box-shadow: var(--shadow-2);
 }
 
@@ -1435,7 +1411,7 @@ main {
 .project-category {
   display: inline-block;
   color: var(--orange-yellow-crayola);
-  background: hsla(45, 100%, 72%, 0.08);
+  background: color-mix(in srgb, var(--orange-yellow-crayola) 8%, transparent);
   font-size: var(--fs-8);
   font-weight: var(--fw-400);
   padding: 2px 10px;
@@ -1472,7 +1448,7 @@ main {
 
 .contact-action:hover,
 .contact-action:focus-visible {
-  border-color: hsla(45, 100%, 72%, 0.45);
+  border-color: color-mix(in srgb, var(--orange-yellow-crayola) 45%, transparent);
   background: var(--onyx);
 }
 
@@ -1482,7 +1458,7 @@ main {
   place-items: center;
   width: 42px;
   height: 42px;
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   border-radius: 10px;
   box-shadow: var(--shadow-1);
   color: var(--orange-yellow-crayola);
@@ -1547,7 +1523,7 @@ main {
   transform: translateY(-50%);
   width: 4px;
   height: 70%;
-  background: var(--text-gradient-yellow);
+  background: var(--orange-yellow-crayola);
   border-radius: 4px;
 }
 
@@ -1608,7 +1584,7 @@ main {
     max-width: calc(100% - 16px);
     transform: translateX(-50%);
     border-radius: 16px;
-    background: hsla(240, 2%, 12%, 0.78);
+    background: rgba(31, 31, 31, 0.78);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
@@ -1639,14 +1615,12 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 22px;
-  background:
-    radial-gradient(120% 140% at 0% 0%, hsla(45, 100%, 72%, 0.22) 0%, transparent 55%),
-    linear-gradient(135deg, hsla(45, 100%, 72%, 0.12), hsla(45, 54%, 58%, 0.04));
-  border: 1px solid hsla(45, 100%, 72%, 0.55);
+  background: var(--surface-inset);
+  border: 1px solid color-mix(in srgb, var(--orange-yellow-crayola) 55%, transparent);
   border-radius: 18px;
   padding: 22px;
   margin-bottom: 35px;
-  box-shadow: 0 0 0 4px hsla(45, 100%, 72%, 0.06), 0 18px 40px hsla(45, 100%, 50%, 0.08);
+  box-shadow: var(--shadow-2);
   overflow: hidden;
 }
 
@@ -1660,7 +1634,7 @@ main {
   height: 60px;
   font-size: 32px;
   background: var(--eerie-black-1);
-  border: 1px solid hsla(45, 100%, 72%, 0.4);
+  border: 1px solid color-mix(in srgb, var(--orange-yellow-crayola) 40%, transparent);
   border-radius: 16px;
   animation: kofiWiggle 3.5s ease-in-out infinite;
 }
@@ -1726,13 +1700,13 @@ main {
   padding: 14px 22px;
   border-radius: 12px;
   white-space: nowrap;
-  box-shadow: 0 8px 24px hsla(45, 100%, 60%, 0.25);
+  box-shadow: var(--shadow-1);
   transition: var(--transition-1);
 }
 
 .support-btn ion-icon {
   font-size: 18px;
-  color: hsl(355, 75%, 50%);
+  color: var(--smoky-black);
   animation: kofiBeat 1.6s ease-in-out infinite;
 }
 
@@ -1749,7 +1723,7 @@ main {
 .support-btn:focus-visible {
   filter: brightness(1.06);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px hsla(45, 100%, 60%, 0.35);
+  box-shadow: var(--shadow-2);
 }
 
 @media (max-width: 579px) {
@@ -1852,7 +1826,7 @@ main {
   height: 44px;
   font-size: 22px;
   color: var(--orange-yellow-crayola);
-  background: var(--border-gradient-onyx);
+  background: var(--frame);
   border-radius: 12px;
   box-shadow: var(--shadow-1);
   position: relative;
@@ -2058,3 +2032,33 @@ p { text-wrap: pretty; }
 .contact-privacy { margin-top: 24px; font-size: var(--fs-7); color: var(--light-gray-70); }
 .contact-privacy a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
 .contact-privacy a:hover { color: var(--orange-yellow-crayola); }
+
+
+
+/*-----------------------------------*\
+  #SURFACES
+\*-----------------------------------*/
+
+/* fine grain on the main surfaces: soft-light keeps the dark colours, it only adds texture */
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.3 0 0 0 .35 .3 0 0 0 .35 .3 0 0 0 .35 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body,
+.sidebar,
+article {
+  background-image: var(--grain);
+  background-blend-mode: soft-light;
+}
+
+/* page titles: white to grey, the only gradient on the site, and only on text */
+
+.article-title {
+  width: fit-content;
+  background-image: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
