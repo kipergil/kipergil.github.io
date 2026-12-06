@@ -15,7 +15,7 @@
   <h1>Feedback widget demo</h1>
   <p>This page loads <code>feedback.js</code> exactly like an app would. Open it with
     <code>?endpoint=https://your-directus-url</code> (and optionally <code>&amp;lang=tr</code>, <code>&amp;color=%23C8102E</code>,
-    <code>&amp;position=left</code>, <code>&amp;trigger=none</code>, <code>&amp;offset=120</code>, <code>&amp;variant=pill</code>).
+    <code>&amp;position=left</code>, <code>&amp;trigger=none</code>, <code>&amp;offset=120</code>, <code>&amp;variant=pill</code>, <code>&amp;privacy=none</code>).
     Add <code>&amp;nav=1</code> to pretend this site has a bottom menu.</p>
   <p><button type="button" data-feedback-open>Open feedback from my own button</button></p>
 
@@ -31,7 +31,7 @@
       s.defer = true;
       s.dataset.endpoint = q.get('endpoint') || '';
       s.dataset.app = q.get('app') || 'Demo app';
-      ['lang', 'color', 'position', 'trigger', 'offset', 'variant'].forEach(function (k) { if (q.get(k)) s.dataset[k] = q.get(k); });
+      ['lang', 'color', 'position', 'trigger', 'offset', 'variant', 'privacy'].forEach(function (k) { if (q.get(k)) s.dataset[k] = q.get(k); });
       document.head.appendChild(s);
     })();
   </script>

@@ -27,7 +27,7 @@ window.TOOLS = [
     "name": "Turkish Events UK",
     "url": "https://turkish-events-uk.vercel.app",
     "img": "img/turkish-events-uk.jpg",
-    "desc": "A daily feed of Turkish events across the UK — concerts, talks, film, sport and community gatherings, refreshed every morning."
+    "desc": "A daily feed of Turkish events, currently covering London — concerts, talks, film, sport and community gatherings, refreshed every morning."
   },
   {
     "line": "turkish",

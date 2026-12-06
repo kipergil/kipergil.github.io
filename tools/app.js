@@ -239,7 +239,12 @@ function copyLink(tool, btn) {
     btn.classList.add('is-done');
     toast('Link to ' + tool.name + ' copied');
     setTimeout(() => { btn.textContent = 'Copy link'; btn.classList.remove('is-done'); }, 1600);
-  }).catch(() => window.prompt('Copy this link:', tool.url));
+  }).catch(() => {
+    // Clipboard blocked: select the address on the page so it can be copied by hand.
+    const urlEl = btn.closest('.tool-main') && btn.closest('.tool-main').querySelector('.tool-url');
+    if (urlEl) { const r = document.createRange(); r.selectNodeContents(urlEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    toast("Couldn't copy the link. It's selected, so you can copy it by hand.");
+  });
 }
 
 
@@ -265,4 +270,13 @@ mapW = Math.round($('#map-svg').parentElement.getBoundingClientRect().width);
 buildFilters();
 render();
 initSearch();
+
+// Sections rise and fade in once as they scroll into view. Only the first render is revealed, so filtering never hides content.
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('.line, .extras, .support').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+})();
 requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));

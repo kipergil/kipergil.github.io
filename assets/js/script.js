@@ -16,7 +16,16 @@ const setSidebarOpen = function (open) {
   if (!sidebar) return;
   sidebar.classList.toggle("active", open);
   if (sidebarBtn) sidebarBtn.setAttribute("aria-expanded", open);
-  if (sidebarBtnText) sidebarBtnText.innerText = open ? "Hide Contacts" : "Show Contacts";
+  if (sidebarBtnText) {
+    const label = open ? "Hide contacts" : "Show contacts";
+    if (sidebarBtnText.textContent !== label) {
+      sidebarBtnText.classList.add("is-swapping");
+      setTimeout(function () {
+        sidebarBtnText.textContent = label;
+        sidebarBtnText.classList.remove("is-swapping");
+      }, 200);
+    }
+  }
 }
 
 if (sidebar && sidebarBtn) {
@@ -148,3 +157,27 @@ for (let i = 0; i < copyButtons.length; i++) {
     });
   });
 }
+
+
+
+// scroll reveal: sections rise and fade in once as they enter the view
+(function () {
+  const targets = document.querySelectorAll(
+    ".about-text, .service-item, .timeline-item, .cert-item, .skills-item, .project-group, .extras, .support-callout, .contact-action, .contact-note, .tools-intro"
+  );
+  if (!("IntersectionObserver" in window) || !targets.length) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  targets.forEach(function (el) {
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
+})();

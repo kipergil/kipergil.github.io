@@ -38,3 +38,5 @@ and line colours are the `--line-*` variables at the top of `style.css`.
 Copy this folder's contents to the root of the new repository and enable GitHub Pages (or import it into
 Vercel as a static site). Every path is relative, so nothing needs changing. After a change to CSS or JS,
 bump the `?v=` number in `index.html` so browsers fetch the new file.
+
+After moving, update the full web addresses in `index.html`: `canonical`, `og:url` and `og:image`, and the privacy link in the footer if you move that too. Link previews need absolute addresses.
