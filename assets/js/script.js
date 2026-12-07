@@ -159,18 +159,18 @@ const showToast = function (message) {
 for (let i = 0; i < copyButtons.length; i++) {
   copyButtons[i].addEventListener("click", function () {
     const btn = this;
-    const icon = btn.querySelector("ion-icon");
+    const icon = btn.querySelector(".icon use");
     const isText = btn.classList.contains("project-copy");
     if (isText && !btn.dataset.label) btn.dataset.label = btn.textContent;
 
     copyText(btn.dataset.copyUrl).then(function () {
       btn.classList.add("copied");
-      if (icon) icon.setAttribute("name", "checkmark-outline");
+      if (icon) icon.setAttribute("href", "#i-check");
       if (isText) btn.textContent = "Copied";
       clearTimeout(btn.copyTimer);
       btn.copyTimer = setTimeout(function () {
         btn.classList.remove("copied");
-        if (icon) icon.setAttribute("name", "copy-outline");
+        if (icon) icon.setAttribute("href", "#i-copy");
         if (isText) btn.textContent = btn.dataset.label;
       }, 1600);
     }).catch(function () {

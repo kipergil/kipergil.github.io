@@ -48,7 +48,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -100,7 +100,7 @@ img { display: block; max-width: 100%; height: auto; }
 .brand-mark { width: 26px; height: 26px; }
 .brand-mark circle { fill: var(--paper-2); stroke: var(--ink); stroke-width: 6; }
 
-.top-links { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.top-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .top-links a { text-decoration: none; color: var(--ink-2); }
 .top-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .top-links .top-kofi { color: var(--ink); font-weight: 600; }
@@ -127,7 +127,7 @@ img { display: block; max-width: 100%; height: auto; }
   max-width: 58ch;
   margin: 24px 0 0;
   color: var(--ink-2);
-  font-size: clamp(17px, 1.6vw, 19px);
+  font-size: clamp(16px, 1.6vw, 18px);
 }
 
 .map { margin: 40px 0 0; }
@@ -160,7 +160,7 @@ img { display: block; max-width: 100%; height: auto; }
 .map-label {
   fill: var(--ink);
   font-family: var(--font);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   transition: opacity 300ms var(--ease);
 }
@@ -227,7 +227,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 8px;
   padding: 8px 12px 8px 12px;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   background: var(--paper-2);
@@ -269,7 +269,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .search svg {
   position: absolute; left: 12px; width: 18px; height: 18px;
-  fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round;
+  fill: var(--ink-2);
   pointer-events: none;
 }
 
@@ -330,13 +330,13 @@ img { display: block; max-width: 100%; height: auto; }
   flex-wrap: wrap;
   gap: 4px 16px;
   margin: 0;
-  font-size: clamp(28px, 3.6vw, 40px);
+  font-size: clamp(24px, 3.6vw, 36px);
   line-height: 1.05;
   font-weight: 700;
 }
 
 .line-count {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--c);
 }
@@ -394,7 +394,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .tool-name {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.2;
   font-weight: 700;
 }
@@ -419,7 +419,7 @@ img { display: block; max-width: 100%; height: auto; }
   min-height: 40px;
   padding: 8px 16px;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius-s);
@@ -519,7 +519,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 .support h2 {
   margin: 0;
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: clamp(24px, 3vw, 30px);
   line-height: 1.1;
   font-weight: 700;
 }
@@ -532,7 +532,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 12px;
   padding: 16px 24px;
   font-weight: 700;
-  font-size: 17px;
+  font-size: 16px;
   text-decoration: none;
   color: #fff;
   background: var(--line-turkish);
@@ -560,7 +560,7 @@ img { display: block; max-width: 100%; height: auto; }
   gap: 8px 24px;
   padding: 40px 0 48px;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: 14px;
 }
 .foot p { margin: 0; }
 .foot a { color: var(--ink); text-underline-offset: 3px; }
@@ -574,7 +574,7 @@ img { display: block; max-width: 100%; height: auto; }
   bottom: 24px;
   transform: translate(-50%, 20px);
   padding: 12px 16px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--paper);
   background: var(--ink);
@@ -602,7 +602,7 @@ img { display: block; max-width: 100%; height: auto; }
   font-weight: 700;
 }
 
-.extras-sub { margin: 4px 0 16px; color: var(--ink-2); font-size: 15px; }
+.extras-sub { margin: 4px 0 16px; color: var(--ink-2); font-size: 14px; }
 
 .extras-list {
   list-style: none;
@@ -623,7 +623,7 @@ img { display: block; max-width: 100%; height: auto; }
 .extra-link { display: flex; flex-direction: column; flex: 1; min-width: 0; text-decoration: none; }
 .extra-name { font-weight: 600; }
 .extra-link:hover .extra-name { text-decoration: underline; text-underline-offset: 4px; }
-.extra-desc { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.extra-desc { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 
 .extra-copy {
   flex-shrink: 0;
