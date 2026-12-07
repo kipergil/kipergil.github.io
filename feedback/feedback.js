@@ -1,4 +1,4 @@
-/*! Feedback widget 1.3.0
+/*! Feedback widget 1.3.1
  *  One script for every app: a small "Feedback" button that sends messages to a Directus collection and records
  *  which site and page they came from. No dependencies, no cookies. Styles live in a shadow root, so it never
  *  clashes with the host app's CSS.
@@ -19,7 +19,7 @@
  *    data-variant     "pill" shows the word next to the icon instead of a small round icon
  *    data-title       Panel heading
  *    data-intro       Line under the heading
- *    data-privacy     Address of your privacy page (default: https://kipergil.github.io/privacy.html);
+ *    data-privacy     Address of a privacy page. Optional: no link is shown unless you set it;
  *                     use "none" to hide the link
  *    data-trigger     "none" hides the floating button; open it from your own element
  *                     with <button data-feedback-open> or AppFeedback.open()
@@ -27,7 +27,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.3.0';
+  var VERSION = '1.3.1';
   var script = document.currentScript || document.querySelector('script[data-endpoint][src*="feedback"]');
   if (!script || window.AppFeedback) return;
 
@@ -104,7 +104,7 @@
   var offsetPx = parseInt(cfg.offset, 10);
   var hasOffset = isFinite(offsetPx) && offsetPx >= 0;
   var pill = cfg.variant === 'pill';
-  var privacyUrl = cfg.privacy === 'none' ? '' : (cfg.privacy || 'https://kipergil.github.io/privacy.html');
+  var privacyUrl = (!cfg.privacy || cfg.privacy === 'none') ? '' : cfg.privacy;
   var custom = /^#[0-9a-f]{6}$/i.test(cfg.color || '');
 
   var css = [

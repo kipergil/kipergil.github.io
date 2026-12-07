@@ -1758,9 +1758,6 @@ p { text-wrap: pretty; }
 
 .main-content:focus { outline: none; }
 
-.contact-privacy { margin-top: 24px; font-size: var(--fs-7); color: var(--light-gray-70); }
-.contact-privacy a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
-.contact-privacy a:hover { color: var(--orange-yellow-crayola); }
 
 
 /*-----------------------------------*\

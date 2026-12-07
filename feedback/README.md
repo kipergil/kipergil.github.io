@@ -68,7 +68,7 @@ All are optional attributes on the script tag, except `data-endpoint`.
 | `data-variant` | `pill` shows the word "Feedback" next to the icon | small round icon |
 | `data-label` | Tooltip and screen-reader name of the icon | Feedback / Geri bildirim |
 | `data-title`, `data-intro` | Replace the heading and the line under it | built-in text |
-| `data-privacy` | Address of your privacy page, shown as a small link under the Send button. `none` hides it. | `https://kipergil.github.io/privacy.html` |
+| `data-privacy` | Optional address of a privacy page, shown as a small link under the Send button. | none (no link) |
 | `data-trigger` | `none` hides the floating button | button shown |
 | `data-collection` | Directus collection name | `feedback` |
 
@@ -113,7 +113,7 @@ DIRECTUS_URL=https://YOUR-DIRECTUS-URL DIRECTUS_TOKEN=your-admin-token NOTIFY_EM
 
 - The widget sets no cookies. It remembers only how many messages this browser sent in the last hour (local storage), for rate limiting.
 - Directus's own activity log records the **IP address and browser** of every public message, and keeps a copy of each item in
-  its revisions. Only admins can see this. If you collect emails, say so in your privacy note.
+  its revisions. Only admins can see this.
 - If an app already has Umami, the widget also sends a `feedback-sent` event (just the type, never the message).
 
 ## Spam
