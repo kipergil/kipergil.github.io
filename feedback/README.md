@@ -6,7 +6,7 @@ and records which site and page each message came from. No dependencies, no cook
 ```html
 <script defer src="https://kipergil.github.io/feedback/feedback.js?v=1"
         data-endpoint="https://YOUR-DIRECTUS-URL"
-        data-app="RallySheet"></script>
+        data-app="SnapScoreCard"></script>
 ```
 
 That is the whole integration. Only `data-app` changes between apps (and it's optional; without it the site's hostname is used).

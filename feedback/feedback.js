@@ -4,7 +4,7 @@
  *  clashes with the host app's CSS.
  *
  *  <script defer src="https://kipergil.github.io/feedback/feedback.js"
- *          data-endpoint="https://YOUR-DIRECTUS-URL" data-app="RallySheet"></script>
+ *          data-endpoint="https://YOUR-DIRECTUS-URL" data-app="SnapScoreCard"></script>
  *
  *  Options (all data attributes on the script tag):
  *    data-endpoint    Directus base URL (required)
