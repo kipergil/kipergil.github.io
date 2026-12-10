@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kipergil.github.io/sitemap.xml

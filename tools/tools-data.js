@@ -35,7 +35,14 @@ window.TOOLS = [
     "url": "https://turkish-health-network-uk.vercel.app",
     "img": "img/turkish-health-network-uk.jpg",
     "desc": "Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and pharmacies, searchable by NHS / private and location."
+  },  {
+    "line": "turkish",
+    "name": "Michelin Guide Türkiye 2027",
+    "url": "https://michelin-guide-turkiye-2027.vercel.app",
+    "img": "img/michelin-guide-turkiye-2027.jpg",
+    "desc": "An interactive map of all 286 restaurants in the Michelin Guide Türkiye 2027 — starred, Bib Gourmand and recommended — searchable by city, region and award."
   },
+
   {
     "line": "tabletennis",
     "name": "Table Tennis Tools",
