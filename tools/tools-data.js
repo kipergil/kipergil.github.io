@@ -23,10 +23,10 @@ window.TOOLS = [
     "desc": "Build shared collections with your community — places on a map, links that fill themselves in, or lists imported from a paste or screenshot."
   },  {
     "line": "everyday",
-    "name": "One Thing to Share",
-    "url": "https://onethingtoshare.vercel.app",
-    "img": "img/one-thing-to-share.jpg",
-    "desc": "Share the one thing you'd tell a friend about, from supermarket finds to places and dishes, and discover what others genuinely rate."
+    "name": "Oburpedia",
+    "url": "https://www.oburpedia.xyz/",
+    "img": "img/oburpedia.jpg",
+    "desc": "The food, shops, places, recipes and finds a group of friends swear by, searchable in one place."
   },
 
   {
