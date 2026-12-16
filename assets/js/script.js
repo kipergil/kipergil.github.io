@@ -36,56 +36,6 @@ if (sidebar && sidebarBtn) {
 
 
 
-// tools filter
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-  for (let i = 0; i < filterItems.length; i++) {
-    const match = selectedValue === "all" || selectedValue === filterItems[i].dataset.category;
-    filterItems[i].classList.toggle("active", match);
-  }
-}
-
-const setActiveFilterBtn = function (value) {
-  for (let i = 0; i < filterBtn.length; i++) {
-    filterBtn[i].classList.toggle("active", filterBtn[i].innerText.toLowerCase() === value);
-  }
-}
-
-if (select) {
-  select.addEventListener("click", function () { elementToggleFunc(this); });
-
-  // close the dropdown when clicking elsewhere
-  document.addEventListener("click", function (event) {
-    if (!select.contains(event.target)) select.classList.remove("active");
-  });
-}
-
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-    const selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    select.classList.remove("active");
-    setActiveFilterBtn(selectedValue);
-    filterFunc(selectedValue);
-  });
-}
-
-for (let i = 0; i < filterBtn.length; i++) {
-  filterBtn[i].addEventListener("click", function () {
-    const selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    setActiveFilterBtn(selectedValue);
-    filterFunc(selectedValue);
-  });
-}
-
-
-
 // page navigation
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
@@ -114,87 +64,16 @@ for (let i = 0; i < navigationLinks.length; i++) {
   });
 }
 
-// open the tab named in the URL hash, e.g. kipergil.github.io/#tools
-if (location.hash) showPage(location.hash.slice(1).toLowerCase());
-
-
-
-// copy tool links to the clipboard
-const copyText = function (text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text);
-  }
-  return new Promise(function (resolve, reject) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(area);
-    ok ? resolve() : reject(new Error("copy failed"));
-  });
-}
-
-const copyButtons = document.querySelectorAll("[data-copy-url]");
-
-// small status message, used when the clipboard is blocked
-let toastTimer;
-const showToast = function (message) {
-  let el = document.querySelector(".toast");
-  if (!el) {
-    el = document.createElement("div");
-    el.className = "toast";
-    el.setAttribute("role", "status");
-    document.body.appendChild(el);
-  }
-  el.textContent = message;
-  el.classList.add("is-on");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, 3200);
-};
-
-for (let i = 0; i < copyButtons.length; i++) {
-  copyButtons[i].addEventListener("click", function () {
-    const btn = this;
-    const icon = btn.querySelector(".icon use");
-    const isText = btn.classList.contains("project-copy");
-    if (isText && !btn.dataset.label) btn.dataset.label = btn.textContent;
-
-    copyText(btn.dataset.copyUrl).then(function () {
-      btn.classList.add("copied");
-      if (icon) icon.setAttribute("href", "#i-check");
-      if (isText) btn.textContent = "Copied";
-      clearTimeout(btn.copyTimer);
-      btn.copyTimer = setTimeout(function () {
-        btn.classList.remove("copied");
-        if (icon) icon.setAttribute("href", "#i-copy");
-        if (isText) btn.textContent = btn.dataset.label;
-      }, 1600);
-    }).catch(function () {
-      // clipboard blocked: select the address on the page so it can be copied by hand
-      const row = btn.closest(".project-body");
-      const urlEl = row && row.querySelector(".project-url-text");
-      if (urlEl) {
-        const range = document.createRange();
-        range.selectNodeContents(urlEl);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }
-      showToast("Couldn't copy the link. It's selected, so you can copy it by hand.");
-    });
-  });
-}
+// old #tools links now go to the standalone tools page; other hashes open the tab of that name
+if (location.hash.toLowerCase() === "#tools") location.replace("./tools/");
+else if (location.hash) showPage(location.hash.slice(1).toLowerCase());
 
 
 
 // scroll reveal: sections rise and fade in once as they enter the view
 (function () {
   const targets = document.querySelectorAll(
-    ".about-text, .service-item, .timeline-item, .cert-item, .skills-item, .project-group, .extras, .support-callout, .contact-action, .contact-note, .tools-intro"
+    ".about-text, .service-item, .timeline-item, .cert-item, .skills-item, .contact-action, .contact-note"
   );
   if (!("IntersectionObserver" in window) || !targets.length) return;
 
