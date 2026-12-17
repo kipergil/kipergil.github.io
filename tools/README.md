@@ -1,4 +1,4 @@
-# Kipergil Tools
+# Kips Tools
 
 A standalone launcher page for all of Mustafa Kipergil's tools, drawn as a transit-style line map:
 each group is a coloured line and each tool is a stop.

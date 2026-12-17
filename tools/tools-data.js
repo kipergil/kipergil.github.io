@@ -11,7 +11,7 @@ window.TOOLS = [
   {
     "line": "everyday",
     "name": "SnapSteal",
-    "url": "https://snapsteal.vercel.app",
+    "url": "https://www.snapsteal.xyz/",
     "img": "img/snapsteal.jpg",
     "desc": "See it, snap it, steal the look: snap any outfit and SnapSteal tags every piece, with the closest match, cheaper lookalikes and pre-loved finds at UK and Turkish shops."
   },
@@ -67,7 +67,7 @@ window.TOOLS = [
   {
     "line": "tabletennis",
     "name": "SnapScoreCard",
-    "url": "https://snapscorecard.vercel.app",
+    "url": "https://www.snapscorecard.xyz/",
     "img": "img/snapscorecard.jpg",
     "desc": "Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card."
   },
