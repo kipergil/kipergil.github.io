@@ -46,14 +46,14 @@ window.TOOLS = [
   {
     "line": "turkish",
     "name": "Turkish Events UK",
-    "url": "https://turkish-events-uk.vercel.app",
+    "url": "https://www.turkish-events-uk.xyz/",
     "img": "img/turkish-events-uk.jpg",
     "desc": "A daily feed of Turkish events, currently covering London — concerts, talks, film, sport and community gatherings, refreshed every morning."
   },
   {
     "line": "turkish",
     "name": "Turkish Health Network UK",
-    "url": "https://turkish-health-network-uk.vercel.app",
+    "url": "https://www.turkish-health-uk.xyz/",
     "img": "img/turkish-health-network-uk.jpg",
     "desc": "Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and pharmacies, searchable by NHS / private and location."
   },  {
@@ -81,7 +81,7 @@ window.TOOLS = [
   {
     "line": "tabletennis",
     "name": "Table Tennis Camps",
-    "url": "https://table-tennis-camps.vercel.app",
+    "url": "https://www.tabletenniscamps.com/",
     "img": "img/table-tennis-camps.jpg",
     "desc": "A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential."
   },  {
