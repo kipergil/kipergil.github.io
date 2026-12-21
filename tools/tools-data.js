@@ -27,7 +27,21 @@ window.TOOLS = [
     "url": "https://www.oburpedia.xyz/",
     "img": "img/oburpedia.jpg",
     "desc": "The food, shops, places, recipes and finds a group of friends swear by, searchable in one place."
+  },  {
+    "line": "everyday",
+    "name": "Vitrin",
+    "url": "https://vitrinrafi.vercel.app/",
+    "img": "img/vitrin.jpg",
+    "desc": "Put your work in the window: a showcase where independent makers list their apps, scripts, widgets and dashboards, and people can search, try and comment."
+  },  {
+    "line": "everyday",
+    "name": "Fix that with AI",
+    "url": "https://fixthatwithai.vercel.app/",
+    "img": "img/fix-that-with-ai.jpg",
+    "desc": "Tell me the repetitive task that eats your week, and I will say honestly whether AI and automation can take it off your hands."
   },
+
+
 
   {
     "line": "turkish",
@@ -48,7 +62,14 @@ window.TOOLS = [
     "url": "https://michelin-guide-turkiye-2027.vercel.app",
     "img": "img/michelin-guide-turkiye-2027.jpg",
     "desc": "An interactive map of all 286 restaurants in the Michelin Guide Türkiye 2027 — starred, Bib Gourmand and recommended — searchable by city, region and award."
+  },  {
+    "line": "turkish",
+    "name": "Turkish Grocery UK",
+    "url": "https://turkish-supermarkets-uk.vercel.app/",
+    "img": "img/turkish-grocery-uk.jpg",
+    "desc": "Directory of Turkish supermarkets, online grocers, bakeries and specialist food suppliers delivering in London and across the UK."
   },
+
 
   {
     "line": "tabletennis",
@@ -63,14 +84,28 @@ window.TOOLS = [
     "url": "https://table-tennis-camps.vercel.app",
     "img": "img/table-tennis-camps.jpg",
     "desc": "A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential."
+  },  {
+    "line": "tabletennis",
+    "name": "Masa Tenisi Türkiye",
+    "url": "https://masatenisi-turkiye.vercel.app/",
+    "img": "img/masa-tenisi-turkiye.jpg",
+    "desc": "Where to play table tennis in Türkiye: clubs, halls, municipal venues, cafés and coaches across 81 provinces, with a map."
   },
+
   {
     "line": "tabletennis",
     "name": "SnapScoreCard",
     "url": "https://www.snapscorecard.xyz/",
     "img": "img/snapscorecard.jpg",
     "desc": "Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card."
+  },  {
+    "line": "tabletennis",
+    "name": "RallyTrack",
+    "url": "https://table-tennis-rally-track.vercel.app/",
+    "img": "img/rallytrack.jpg",
+    "desc": "Table tennis analysis from one phone camera: shots, speeds, landing spots, score and technique tips, all worked out on your phone."
   },
+
   {
     "line": "tabletennis",
     "name": "TT Umpire Study",
