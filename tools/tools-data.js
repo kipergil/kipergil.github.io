@@ -86,6 +86,13 @@ window.TOOLS = [
     "desc": "A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential."
   },  {
     "line": "tabletennis",
+    "name": "TT Tournament Manager",
+    "url": "https://tt-batts-tournament.vercel.app",
+    "img": "img/tt-tournament-manager.jpg",
+    "desc": "Run a table tennis tournament from one page: entries, draws, check-in, scores, knockouts, prizes and printouts. Works offline, with results kept on your device."
+  },
+  {
+    "line": "tabletennis",
     "name": "Masa Tenisi Türkiye",
     "url": "https://masatenisi-turkiye.vercel.app/",
     "img": "img/masa-tenisi-turkiye.jpg",
