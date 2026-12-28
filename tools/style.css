@@ -403,16 +403,57 @@ img { display: block; max-width: 100%; height: auto; }
 
 .tool-desc { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; max-width: 68ch; }
 
-.tool-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+.tool-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 
-.tool-url {
-  margin: 0;
-  font-size: 12px;
+/* address field with the copy icon at its end, then Open */
+.addr {
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  max-width: 360px;
+  min-width: 0;
+  height: 36px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-s);
+  transition: border-color 300ms var(--ease);
+}
+.addr:hover { border-color: var(--ink-2); }
+.addr:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 30%, transparent); }
+
+.addr-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px 0 12px;
+  font: inherit;
+  font-size: 14px;
   color: var(--ink-2);
-  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+  outline: 0;
+  text-overflow: ellipsis;
 }
 
-.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.addr-copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 100%;
+  padding: 0;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  cursor: pointer;
+  transition: color 300ms var(--ease), background 300ms var(--ease);
+}
+.addr-copy:hover, .addr-copy:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.addr-copy:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.addr-copy.is-done { color: var(--c); }
+.addr-copy .ico { width: 18px; height: 18px; fill: currentColor; }
 
 .btn {
   display: inline-flex;
@@ -432,19 +473,6 @@ img { display: block; max-width: 100%; height: auto; }
 
 .btn-open { background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); }
 .btn-open:hover { background: var(--c); border-color: var(--c); color: #fff; }
-
-.btn-copy {
-  padding-inline: 4px;
-  background: none;
-  border: 0;
-  color: var(--ink-2);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-}
-.btn-copy:hover,
-.btn-copy:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
-.btn-copy.is-done { color: var(--c); text-decoration-color: currentColor; }
 
 .tool-shot {
   display: block;
@@ -470,6 +498,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media (max-width: 860px) {
   .tool { grid-template-columns: var(--col) 128px minmax(0, 1fr); }
+  .addr { flex-basis: 180px; }
 }
 
 @media (max-width: 640px) {

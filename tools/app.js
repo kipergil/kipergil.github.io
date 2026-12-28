@@ -184,10 +184,22 @@ function matches(t) {
   return (t.name + ' ' + t.desc + ' ' + t.url).toLowerCase().includes(q);
 }
 
+const ICON = {
+  copy: 'M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z',
+  check: 'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+};
+const icon = (name) => {
+  const svg = svgEl('svg', { viewBox: '0 0 256 256', class: 'ico', 'aria-hidden': 'true' });
+  svg.append(svgEl('path', { d: ICON[name] }));
+  return svg;
+};
+
 function toolRow(t) {
   const open = el('a', { class: 'btn btn-open', href: t.url, target: '_blank', rel: 'noopener' }, ['Open']);
-  const copy = el('button', { type: 'button', class: 'btn btn-copy', 'data-url': t.url, 'aria-label': 'Copy link to ' + t.name }, ['Copy link']);
+  const copy = el('button', { type: 'button', class: 'addr-copy', 'data-url': t.url, 'aria-label': 'Copy link to ' + t.name, title: 'Copy link' }, [icon('copy')]);
   copy.addEventListener('click', () => copyLink(t, copy));
+  const field = el('input', { class: 'addr-input', type: 'text', readonly: '', value: prettyUrl(t.url), 'aria-label': 'Address of ' + t.name, spellcheck: 'false' });
+  field.addEventListener('focus', () => field.select());
 
   return el('li', { class: 'tool', id: t.id }, [
     el('span', { class: 'tool-stop', 'aria-hidden': 'true' }),
@@ -198,8 +210,8 @@ function toolRow(t) {
       el('h3', { class: 'tool-name' }, [el('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.name })]),
       el('p', { class: 'tool-desc', text: t.desc }),
       el('div', { class: 'tool-foot' }, [
-        el('p', { class: 'tool-url', text: prettyUrl(t.url) }),
-        el('div', { class: 'tool-actions' }, [open, copy]),
+        el('div', { class: 'addr' }, [field, copy]),
+        open,
       ]),
     ]),
   ]);
@@ -280,14 +292,24 @@ function toast(msg) {
 }
 
 function copyLink(tool, btn) {
+  const iconBtn = btn.classList.contains('addr-copy');
   copyText(tool.url).then(() => {
+    if (iconBtn) {
+      btn.classList.add('is-done');
+      btn.replaceChildren(icon('check'));
+      toast('Link to ' + tool.name + ' copied');
+      setTimeout(() => { btn.classList.remove('is-done'); btn.replaceChildren(icon('copy')); }, 1600);
+      return;
+    }
     btn.textContent = 'Copied';
     btn.classList.add('is-done');
     toast('Link to ' + tool.name + ' copied');
     setTimeout(() => { btn.textContent = 'Copy link'; btn.classList.remove('is-done'); }, 1600);
   }).catch(() => {
     // Clipboard blocked: select the address on the page so it can be copied by hand.
-    const urlEl = btn.closest('.tool-main') && btn.closest('.tool-main').querySelector('.tool-url');
+    const field = btn.closest('.tool-main') && btn.closest('.tool-main').querySelector('.addr-input');
+    if (field) field.select();
+    const urlEl = !field && btn.closest('.tool-main') && btn.closest('.tool-main').querySelector('.tool-url');
     if (urlEl) { const r = document.createRange(); r.selectNodeContents(urlEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
     toast("Couldn't copy the link. It's selected, so you can copy it by hand.");
   });
