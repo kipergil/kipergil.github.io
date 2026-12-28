@@ -36,6 +36,7 @@ const countLabel = (n) => n + (n === 1 ? ' stop' : ' stops');
 /* ---------- line map (hero) ---------- */
 
 function drawMap() {
+  hideTip();
   const svg = $('#map-svg');
   const box = svg.parentElement.getBoundingClientRect();
   const W = Math.max(320, Math.round(box.width));
@@ -73,11 +74,13 @@ function drawMap() {
     stops.forEach((t, j) => {
       const x = runStart + j * step;
       const terminus = j === stops.length - 1;
-      const a = svgEl('a', { href: '#' + t.id, class: 'stop' + (terminus ? ' is-terminus' : ''), 'aria-label': t.name });
+      const a = svgEl('a', { href: '#' + t.id, class: 'stop' + (terminus ? ' is-terminus' : ''), 'aria-label': t.name + ', ' + line.name + ', stop ' + (j + 1) + ' of ' + stops.length });
       const c = svgEl('circle', { cx: x, cy: y, r: terminus ? 9 : (narrow ? 6 : 7.5) });
-      const tt = svgEl('title'); tt.textContent = t.name;
-      c.append(tt);
       a.append(c);
+      a.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') showTip(t, line, j, stops.length, c); });
+      a.addEventListener('pointerleave', hideTip);
+      a.addEventListener('focus', () => showTip(t, line, j, stops.length, c));
+      a.addEventListener('blur', hideTip);
       a.addEventListener('click', (e) => {
         e.preventDefault();
         setLine('all', false);
@@ -96,6 +99,47 @@ function drawMap() {
   hubG.append(svgEl('circle', { cx: hub.x, cy: hub.y, r: narrow ? 11 : 15 }));
   svg.append(hubG);
 }
+
+/* ---------- stop tooltip ---------- */
+
+let tip;
+function tipEl() {
+  if (tip) return tip;
+  tip = el('div', { class: 'map-tip', role: 'presentation', 'aria-hidden': 'true' });
+  $('#map-svg').parentElement.append(tip);
+  return tip;
+}
+
+function showTip(t, line, index, count, circle) {
+  const node = tipEl();
+  node.textContent = '';
+  node.style.setProperty('--c', 'var(--line-' + line.id + ')');
+  const thumb = t.img ? el('img', { class: 'tip-shot', src: t.img, alt: '', width: '640', height: '430' }) : null;
+  node.append(
+    thumb,
+    el('div', { class: 'tip-body' }, [
+      el('p', { class: 'tip-line' }, [el('span', { class: 'tip-dot' }), el('span', { text: line.name + ' · stop ' + (index + 1) + ' of ' + count })]),
+      el('p', { class: 'tip-name', text: t.name }),
+      el('p', { class: 'tip-desc', text: t.desc || '' }),
+      el('p', { class: 'tip-url', text: prettyUrl(t.url) }),
+      el('p', { class: 'tip-hint', text: 'Click to jump to it in the list' }),
+    ])
+  );
+  node.classList.add('is-on');
+
+  // place the card above the stop (below if there is no room), kept inside the map's width
+  const fig = node.parentElement.getBoundingClientRect();
+  const r = circle.getBoundingClientRect();
+  const w = node.offsetWidth, h = node.offsetHeight;
+  const cx = r.left + r.width / 2 - fig.left;
+  const left = Math.min(Math.max(cx - w / 2, 0), Math.max(0, fig.width - w));
+  const above = r.top - h - 14 > 8;
+  node.style.left = left + 'px';
+  node.style.top = (above ? r.top - fig.top - h - 12 : r.bottom - fig.top + 12) + 'px';
+  node.dataset.side = above ? 'above' : 'below';
+}
+
+function hideTip() { if (tip) tip.classList.remove('is-on'); }
 
 let mapW = 0;
 window.addEventListener('resize', () => {
