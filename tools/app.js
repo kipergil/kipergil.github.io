@@ -191,14 +191,16 @@ function toolRow(t) {
 
   return el('li', { class: 'tool', id: t.id }, [
     el('span', { class: 'tool-stop', 'aria-hidden': 'true' }),
+    el('a', { class: 'tool-shot', href: t.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, [
+      el('img', { src: t.img, alt: '', loading: 'lazy', width: '640', height: '430' }),
+    ]),
     el('div', { class: 'tool-main' }, [
       el('h3', { class: 'tool-name' }, [el('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.name })]),
       el('p', { class: 'tool-desc', text: t.desc }),
-      el('p', { class: 'tool-url', text: prettyUrl(t.url) }),
-      el('div', { class: 'tool-actions' }, [open, copy]),
-    ]),
-    el('a', { class: 'tool-shot', href: t.url, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' }, [
-      el('img', { src: t.img, alt: '', loading: 'lazy', width: '640', height: '430' }),
+      el('div', { class: 'tool-foot' }, [
+        el('p', { class: 'tool-url', text: prettyUrl(t.url) }),
+        el('div', { class: 'tool-actions' }, [open, copy]),
+      ]),
     ]),
   ]);
 }

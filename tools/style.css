@@ -365,16 +365,16 @@ img { display: block; max-width: 100%; height: auto; }
 .tool {
   position: relative;
   display: grid;
-  grid-template-columns: var(--col) minmax(0, 1fr) 240px;
-  gap: 0 24px;
+  grid-template-columns: var(--col) 160px minmax(0, 1fr);
+  gap: 0 16px;
   align-items: center;
-  padding: 16px 0;
+  padding: 12px 0;
 }
 .tool + .tool::before {
   content: "";
   position: absolute;
   top: 0;
-  left: calc(var(--col) + 24px);
+  left: calc(var(--col) + 16px);
   right: 0;
   height: 1px;
   background: var(--rule);
@@ -394,30 +394,33 @@ img { display: block; max-width: 100%; height: auto; }
 
 .tool-name {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.2;
   font-weight: 700;
 }
 .tool-name a { text-decoration: none; }
 .tool-name a:hover { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 
-.tool-desc { margin: 8px 0 0; color: var(--ink-2); max-width: 62ch; }
+.tool-desc { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; max-width: 68ch; }
+
+.tool-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
 
 .tool-url {
-  margin: 8px 0 0;
-  font-size: 14px;
+  margin: 0;
+  font-size: 12px;
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
 
-.tool-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 36px;
+  padding: 4px 16px;
+  white-space: nowrap;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -466,8 +469,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 @media (max-width: 860px) {
-  .tool { grid-template-columns: var(--col) minmax(0, 1fr) 168px; gap: 0 16px; }
-  .tool + .tool::before { left: calc(var(--col) + 18px); }
+  .tool { grid-template-columns: var(--col) 128px minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -475,11 +477,9 @@ img { display: block; max-width: 100%; height: auto; }
   .line-terminus { width: 26px; height: 26px; border-width: 6px; }
   .tool { grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 16px; }
   .tool + .tool::before { left: calc(var(--col) + 14px); }
-  .tool-shot { grid-column: 2; grid-row: 1; margin-bottom: 16px; }
+  .tool-shot { grid-column: 2; grid-row: 1; margin-bottom: 8px; aspect-ratio: 16 / 6; }
   .tool-stop { grid-row: 1 / span 2; }
   .tool-main { grid-column: 2; }
-  .tool-name { font-size: 20px; }
-  .btn { flex: 1 1 0; }
 }
 
 .empty {
