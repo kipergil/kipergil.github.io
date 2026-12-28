@@ -239,22 +239,20 @@ function render() {
     wrap.append(section);
   });
 
+  // curated directories use the same section and row format as the lines above
   const ex = extras.filter((t) => state.line === 'all' && matches(t));
-  const exWrap = $('#extras');
-  const exList = $('#extras-list');
-  exList.textContent = '';
-  ex.forEach((t) => {
-    const copy = el('button', { type: 'button', class: 'extra-copy', 'aria-label': 'Copy link to ' + t.name }, ['Copy link']);
-    copy.addEventListener('click', () => copyLink(t, copy));
-    exList.append(el('li', { class: 'extra' }, [
-      el('a', { class: 'extra-link', href: t.url, target: '_blank', rel: 'noopener' }, [
-        el('span', { class: 'extra-name', text: t.name }),
-        el('span', { class: 'extra-desc', text: t.desc }),
+  if (ex.length) {
+    wrap.append(el('section', { class: 'line line-curated', 'data-line': 'curated', style: '--c: var(--ink)', 'aria-labelledby': 'h-curated' }, [
+      el('header', { class: 'line-head' }, [
+        el('span', { class: 'line-terminus', 'aria-hidden': 'true' }),
+        el('div', {}, [
+          el('h2', { class: 'line-name', id: 'h-curated' }, ['Curated directories', el('span', { class: 'line-count', text: countLabel(ex.length) })]),
+          el('p', { class: 'line-blurb', text: 'Hand-picked lists of the best content and resources, which I keep up to date.' }),
+        ]),
       ]),
-      copy,
+      el('ol', { class: 'line-stops' }, ex.map(toolRow)),
     ]));
-  });
-  exWrap.hidden = ex.length === 0;
+  }
 
   $('#empty').hidden = shown + ex.length > 0;
 }
@@ -345,6 +343,6 @@ initSearch();
   const io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
   }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.line, .extras, .support').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  document.querySelectorAll('.line, .support').forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
 })();
 requestAnimationFrame(() => document.documentElement.classList.add('is-ready'));
