@@ -618,74 +618,13 @@ img { display: block; max-width: 100%; height: auto; }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 
-/* ---------- curated directories (quiet list) ---------- */
-
-.extras {
-  margin: 64px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
-}
-.extras[hidden] { display: none; }
-
-.extras-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.extras-sub { margin: 4px 0 16px; color: var(--ink-2); font-size: 14px; }
-
-.extras-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 4px 24px;
-}
-
-.extra {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-}
-
-.extra-link { display: flex; flex-direction: column; flex: 1; min-width: 0; text-decoration: none; }
-.extra-name { font-weight: 600; }
-.extra-link:hover .extra-name { text-decoration: underline; text-underline-offset: 4px; }
-.extra-desc { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
-
-.extra-copy {
-  flex-shrink: 0;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-2);
-  background: none;
-  border: 0;
-  padding: 8px 4px;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-.extra-copy:hover,
-.extra-copy:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
-.extra-copy.is-done { color: var(--ink); text-decoration-color: currentColor; }
-
-@media (max-width: 640px) { .extras-list { grid-template-columns: 1fr; } }
-
-
 /* ---------- pressed feedback, text wrapping, reduced motion ---------- */
 
 .btn:active,
 .chip:active,
-.extra-copy:active { transform: scale(0.98); }
+.addr-copy:active { transform: scale(0.98); }
 
 .support-btn:active { transform: translateY(1px) scale(0.98); }
-
-.extra-copy { transition: border-color 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease); }
 
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }

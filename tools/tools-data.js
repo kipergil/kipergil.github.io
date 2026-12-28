@@ -21,28 +21,28 @@ window.TOOLS = [
     "url": "https://www.pingather.com",
     "img": "img/pingather.jpg",
     "desc": "Build shared collections with your community — places on a map, links that fill themselves in, or lists imported from a paste or screenshot."
-  },  {
+  },
+  {
     "line": "everyday",
     "name": "Oburpedia",
     "url": "https://www.oburpedia.xyz/",
     "img": "img/oburpedia.jpg",
     "desc": "The food, shops, places, recipes and finds a group of friends swear by, searchable in one place."
-  },  {
+  },
+  {
     "line": "everyday",
-    "name": "Vitrin",
-    "url": "https://vitrinrafi.vercel.app/",
-    "img": "img/vitrin.jpg",
+    "name": "Atoolia",
+    "url": "https://www.atoolia.com/",
+    "img": "img/atoolia.jpg",
     "desc": "Put your work in the window: a showcase where independent makers list their apps, scripts, widgets and dashboards, and people can search, try and comment."
-  },  {
+  },
+  {
     "line": "everyday",
     "name": "Fix that with AI",
     "url": "https://fixthatwithai.vercel.app/",
     "img": "img/fix-that-with-ai.jpg",
     "desc": "Tell me the repetitive task that eats your week, and I will say honestly whether AI and automation can take it off your hands."
   },
-
-
-
   {
     "line": "turkish",
     "name": "Turkish Events UK",
@@ -56,21 +56,21 @@ window.TOOLS = [
     "url": "https://www.turkish-health-uk.xyz/",
     "img": "img/turkish-health-network-uk.jpg",
     "desc": "Directory and map of Turkish-speaking doctors, dentists, therapists, clinics and pharmacies, searchable by NHS / private and location."
-  },  {
+  },
+  {
     "line": "turkish",
     "name": "Michelin Guide Türkiye 2027",
     "url": "https://michelin-guide-turkiye-2027.vercel.app",
     "img": "img/michelin-guide-turkiye-2027.jpg",
     "desc": "An interactive map of all 286 restaurants in the Michelin Guide Türkiye 2027 — starred, Bib Gourmand and recommended — searchable by city, region and award."
-  },  {
+  },
+  {
     "line": "turkish",
     "name": "Turkish Grocery UK",
     "url": "https://turkish-supermarkets-uk.vercel.app/",
     "img": "img/turkish-grocery-uk.jpg",
     "desc": "Directory of Turkish supermarkets, online grocers, bakeries and specialist food suppliers delivering in London and across the UK."
   },
-
-
   {
     "line": "tabletennis",
     "name": "Table Tennis Tools",
@@ -80,11 +80,19 @@ window.TOOLS = [
   },
   {
     "line": "tabletennis",
+    "name": "SnapScoreCard",
+    "url": "https://www.snapscorecard.xyz/",
+    "img": "img/snapscorecard.jpg",
+    "desc": "Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card."
+  },
+  {
+    "line": "tabletennis",
     "name": "Table Tennis Camps",
     "url": "https://www.tabletenniscamps.com/",
     "img": "img/table-tennis-camps.jpg",
     "desc": "A weekly-refreshed feed of table-tennis camps worldwide — holiday, adult, high-performance and residential."
-  },  {
+  },
+  {
     "line": "tabletennis",
     "name": "TT Tournament Manager",
     "url": "https://tt-tournament-manager.vercel.app",
@@ -98,21 +106,6 @@ window.TOOLS = [
     "img": "img/masa-tenisi-turkiye.jpg",
     "desc": "Where to play table tennis in Türkiye: clubs, halls, municipal venues, cafés and coaches across 81 provinces, with a map."
   },
-
-  {
-    "line": "tabletennis",
-    "name": "SnapScoreCard",
-    "url": "https://www.snapscorecard.xyz/",
-    "img": "img/snapscorecard.jpg",
-    "desc": "Snap a photo of a table tennis, padel or pickleball scorecard to get a clean PDF, a shareable link and an Instagram-ready result card."
-  },  {
-    "line": "tabletennis",
-    "name": "RallyTrack",
-    "url": "https://table-tennis-rally-track.vercel.app/",
-    "img": "img/rallytrack.jpg",
-    "desc": "Table tennis analysis from one phone camera: shots, speeds, landing spots, score and technique tips, all worked out on your phone."
-  },
-
   {
     "line": "tabletennis",
     "name": "TT Umpire Study",
@@ -180,12 +173,14 @@ window.TOOLS = [
     "line": "extras",
     "name": "Awesome Anxiety",
     "url": "https://awesome-anxiety.vercel.app",
-    "desc": "A curated directory of trusted anxiety content, researchers, self-help tools and places to find support."
+    "desc": "A curated directory of trusted anxiety content, researchers, self-help tools and places to find support.",
+    "img": "img/awesome-anxiety.jpg"
   },
   {
     "line": "extras",
     "name": "Awesome Table Tennis",
     "url": "https://awesome-table-tennis.vercel.app",
-    "desc": "A curated directory of table-tennis creators, pro players, courses, gear reviews, communities and places to play."
+    "desc": "A curated directory of table-tennis creators, pro players, courses, gear reviews, communities and places to play.",
+    "img": "img/awesome-table-tennis.jpg"
   }
 ];
