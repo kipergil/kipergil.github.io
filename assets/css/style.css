@@ -381,6 +381,10 @@ main {
 
 .navbar-link.active { color: var(--orange-yellow-crayola); }
 
+/* link that leaves the CV for the tools page */
+.navbar-link--out { display: inline-flex; align-items: center; gap: 4px; }
+.navbar-link--out .icon { font-size: 14px; opacity: .8; }
+
 
 /*-----------------------------------*\
   #ABOUT
