@@ -87,7 +87,7 @@ window.TOOLS = [
   },  {
     "line": "tabletennis",
     "name": "TT Tournament Manager",
-    "url": "https://tt-batts-tournament.vercel.app",
+    "url": "https://tt-tournament-manager.vercel.app",
     "img": "img/tt-tournament-manager.jpg",
     "desc": "Run a table tennis tournament from one page: entries, draws, check-in, scores, knockouts, prizes and printouts. Works offline, with results kept on your device."
   },
